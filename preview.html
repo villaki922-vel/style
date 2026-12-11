@@ -1,0 +1,2138 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>THREADLY — Wear Your Story. (ReactJS Preview)</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              'charcoal-black': '#171717',
+              'warm-white': '#FAF9F6',
+              'burnt-orange': '#D97745',
+              'light-gray': '#EAEAEA',
+              'dark-gray': '#333333',
+              success: '#1B6E3A',
+              'on-success': '#FFFFFF',
+              'success-container': '#D7F5E1',
+              'on-success-container': '#0D4422',
+              'light-primary': '#171717',
+              'light-on-primary': '#FAF9F6',
+              'light-primary-container': '#2F2F2F',
+              'light-on-primary-container': '#FAF9F6',
+              'light-secondary': '#994618',
+              'light-on-secondary': '#FFFFFF',
+              'light-secondary-container': '#FFDBCC',
+              'light-on-secondary-container': '#561F00',
+              'light-error': '#BA1A1A',
+              'light-on-error': '#FFFFFF',
+              'light-error-container': '#FFDAD6',
+              'light-on-error-container': '#93000A',
+              'light-background': '#FAF9F6',
+              'light-on-background': '#171717',
+              'light-surface': '#FAF9F6',
+              'light-surface-container-lowest': '#FFFFFF',
+              'light-surface-container-low': '#F3F2EE',
+              'light-surface-container': '#EAEAEA',
+              'light-surface-container-high': '#E2E1DD',
+              'light-on-surface': '#171717',
+              'light-on-surface-variant': '#333333',
+              'light-outline': '#747474',
+              'light-outline-variant': '#D5D4D0',
+            },
+            borderRadius: {
+              none: '0px',
+              sm: '4px',
+              DEFAULT: '8px',
+              md: '12px',
+              lg: '16px',
+              full: '9999px',
+            },
+            spacing: {
+              'gutter-xs': '4px',
+              'gutter-sm': '8px',
+              'gutter-md': '16px',
+              'gutter-lg': '24px',
+              'gutter-xl': '32px',
+              section: '64px',
+              'page-margin': '48px',
+            },
+            fontFamily: {
+              display: ['"Playfair Display"', 'Georgia', 'serif'],
+              headline: ['"Playfair Display"', 'Georgia', 'serif'],
+              title: ['"Outfit"', 'sans-serif'],
+              body: ['"Outfit"', 'sans-serif'],
+              label: ['"Outfit"', 'sans-serif'],
+              mono: ['"JetBrains Mono"', 'monospace'],
+            },
+            fontSize: {
+              'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1px', fontWeight: '700' }],
+              'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+              'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+              'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+              'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+              'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+              'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+              'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+              'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+              'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '600' }],
+              'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+              'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+            },
+            transitionDuration: {
+              'state-change': '150ms',
+              'surface-enter': '250ms',
+              'image-zoom': '350ms',
+            },
+            transitionTimingFunction: {
+              'state-change': 'ease-out',
+              'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+              'image-zoom': 'cubic-bezier(0.2, 0, 0, 1)',
+            },
+          },
+        },
+      };
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Outfit:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+      rel="stylesheet"
+    />
+    <style>
+      html { scroll-behavior: smooth; }
+      .material-symbols-outlined {
+        display: inline-block;
+        width: 1em;
+        height: 1em;
+        line-height: 1 !important;
+        box-sizing: content-box;
+        overflow: hidden;
+        white-space: nowrap;
+        direction: ltr;
+        vertical-align: middle;
+      }
+    </style>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  </head>
+  <body class="bg-light-surface text-light-on-surface font-body antialiased min-h-screen">
+    <div id="root"></div>
+
+    <script type="text/babel">
+      const { createContext, useContext, useEffect, useMemo, useState } = React;
+
+      const IMAGES = {
+        heroEditorial:
+          'https://lh3.googleusercontent.com/aida/ALJJyrAGqFXiRXqTX2NVOMgmzcywf5Iaaotci4MWd8J8iJwC7YeNAeZvEcHSKK43iwOPinP2-TcwuV9Og2l4SnsqxbQSeQxxMs0GYHnCfNISq-19dI8OY4UcfTBk45NuPWCRzmnMurTkhMBnecoPZ5c3VQlRdmguk_ukQmpPHSy8fZmndxhZl6DhzNd-Q40tYnROxpuav0lELKiXCgFfYshjTkZ9_GAh-fWQugFAt_5fCrkVMp7ifQO8QyufRg',
+        mensBanner:
+          'https://lh3.googleusercontent.com/aida/ALJJyrBTUj538olQikd7dWwucL-4LS9nAQlMP2HBlKRlPqmckSV25ZqYkgmN58APegZDZrKY2h0ft9fXjn1Fhvr_IMemELPgzuCKGrSTLARZoeWbI6he9ISyiFbdewuEUeclOh7ekgTEPrZYEOLsxQrT85STzMOrDoTjmxHeEqiv7Pg03OlfM9yiJ950oxCoK-B3_8Nj_nNx0zx3Z2dng4Gfq1r0Y4JSssmDN6n5jeE2vAVneia60asl',
+        womensBanner:
+          'https://lh3.googleusercontent.com/aida/ALJJyrB1HATn5JdJ-cXRuv_ao8sZrGuuiPoylayhbvWG7DMuC1T-7ZgDa7QcV2JUJak5h1o3Hgzyu8fLOQp_Lx7q_dZGO7Mm-a_Tcc-5yYqufE_zxB7T1-4pZOoaRVcQhFUHuwzFgnLKtHAhKfDjksUKfnGcmhLHnZc0K24OkcF3sg_NA69eG6j4BkcwNjSHkyKRdO5olpKBz9OKyrpSNyk87mzn_tdERHuDx3TEGXD-axOSVu83S-xtxEE',
+        seasonalBanner:
+          'https://lh3.googleusercontent.com/aida/ALJJyrAhaFaVRyxXivz_XwHBc6_eimLw5Q5QiD4f7fwX-DzANXiUYPP5Cgcv99OZmGU-SnZE-rN2rnDZ-krf43BADoBpTz3j90A4xJadWbq5MDJYw1RiSLh7JZdMGFt2UEugLBqAFFOTDEdWCfMiz-cNxY5B4_rNFDdbkNvqjxxVEsG4IpHEDQxFvQSN6xC4bgB479GaFtaJHAMicYKSMC4a_krK_i8CIHOewvjBmdKwWDMjndLbiqeCkZhAew',
+        authEditorial:
+          'https://lh3.googleusercontent.com/aida/ALJJyrAzNsXF5qrWpGBWiuo7MXGwVnyQ7zLdh7mwsMWc7otLC6N87-DCmmsWU3hd-QoXo2m6Bn0fxYRq1P2meuKhB-mpZyQLx3S8xfsPKdW1SGfM4vv6LcgC7ZOKydlAFfB_KN6LC6U-9DGe2z_EykoWrr7B57MASO9pOhgiQLG-5ae5Z05hMyscYRVnEXdZJv8g4LOxOjFFjYG0T7SG38vS6lgbFEMb-HFsEXq5PfeC7hiXrozqF9M-AqqpiQ',
+        menHoodie:
+          'https://lh3.googleusercontent.com/aida/ALJJyrDwtJeKbVij2IX0bk_iWERarC2m3v0P1eIX2tm7hPo5GWxXvaEnC-TnTf5VoX4Ozo_7OkO0ES9TXACvViD0RRR4pcjq83csaLHc7Zal_sGQLpi3braHMemXPU55-L8Z4T3WCImNchuoQ7B-fbIY945wkIUJTa5llGaIL1Ue78Ob89UV_ksVbv99g096C5cll-6rZiNLErqMLDkAPgkUi1H2Si53UsCetxAoPTxFBoofgWvlhaJb2Y1jxw',
+        menTee:
+          'https://lh3.googleusercontent.com/aida/ALJJyrBy445jUhBTCpiWfMro7lcPsY7LDqh2Y2UHTQPsN_E79Aj--A1ODDvQVk-a6xY93USSFvpYRoayQ0Bc-IqQXvEet9ND-WFcKe0n23IFaI8nsIoFTCY1TIJe9dw5JPPIZ0U3_dYD6XJHiPv_dgeqBnDsTK-zcVeKVq_AHD1005sIXC0fvfGX83GJl-EwrCaBlDNmdWvJz-0_QgDnyMotmd5Hmoj2aorAaz9UWA-j-brIB7biY8HS',
+        menShirt:
+          'https://lh3.googleusercontent.com/aida/ALJJyrD5dh3omVIPGZYoYaYGC_2-WRDKHga57QAXji0UTQ-KXjD0SrReetmGQeLr8_yLY23JoqZseKe_2aSkpMCy9-NPbDeoMWvQfDSLbGSZDoEGMMZk72D1s7ZjGsdamVlT-WscYj2B6uXypnyEGszkZrVkaVpXtNQ6RuzsbY21IwikiEsP-1oh970Q6EcM3sUewQM5rHkskpEKnm9lUsLUqzAENrZ9VX7SVOic727VS9bqTrb9eq4544Nj8Q',
+        menJacket:
+          'https://lh3.googleusercontent.com/aida/ALJJyrDK0GVoJ4lGXl53ztaTopPvhRhEWqm-FJLGsaYjz6pRaU-BZB_nNDEolk6QiYq630yRgehWQJSmYItfOiAcszCaDvTBBTj0HWvL1vui78BqdsdbTTrVw9U5JGqAH3ePufStSRO2PpiPoLUeTFTdRnVbunK3ZBdwZ3Wb_Fn3Cpy-Uj0uwUGM_aEUtOeRA-qGd_3K0mNVgo9e5i3aX19LRMYuGbHQf5Oyp0GxeWJ-BSgYC4u2POckDUy5yeQ',
+        menJeans:
+          'https://lh3.googleusercontent.com/aida/ALJJyrClJJH8ZnaVds4PeH0bVjoZE6IPJF4SW28wyhWqQNyEb5MPtZVUTurHILvZoDK2JCYOtJNKlHtliFKNTrq9jiBTC7IbSNB_itczPbxts4QUyOHV_x1mgbEUoX-n6hBfwN9OXnRvVNppI3JLthTQ_yov48oySqEt1AGBnGO9u6hNnlpI3wbxUhJQ9oLdNWlqJyjn5qdmA5y8rN6QwrIX6Z8j2oMOqQBzsoTgQImIlbeNOMgdXoCg9lqz',
+        womenDress:
+          'https://lh3.googleusercontent.com/aida/ALJJyrB0ykP6AYDr9k0CfR4uu1cHv6yRXKmkQTA4G8iaCOpZNFi5-K25-tXsaM9_stxVs7rxpUvevy9lYmAnRr9ny1ucDDyCp9ai3MwtAS8c-DZnpEeZOFQEBzRkKW7T_88uVrTcorKH6-XfHq2tsfY5ewLzPmGlOmQvTPe0J-iNyMX_BA4El54GL8HAkGKFt_n6nw2YuYo-_8PGTflUJgc3x8ZeZj37o1V3gn3KFAzC20G1UV_gJlhNy36PPh1G',
+        womenKurti:
+          'https://lh3.googleusercontent.com/aida/ALJJyrCBuzPFwCw3HmX3QpOeTuMUJWH1P3u9-_0i-ozkP_bt4wdkUn0sZ1syuYxS8Mt9jPU3B2L3c29qMK6iUPsMcYDuUMf0eTS8cux0roLdNmt7BRo5AiawZxepUvIMeeNd8wVDrwMlzEBaA60SNhExVHX9FNJOWwWjzK9EXwhJRZsLOpP84zo_jQrL6wNLqwGWn17J_hSQS42IPAsmX3kSqpp8Pvl8u-haeqpU7RuI6lBBaXrxdw2ubM4ldR06',
+        womenTop:
+          'https://lh3.googleusercontent.com/aida/ALJJyrAzRH-3sAiOVp7ovaa3VNpUAorrAqG2WYjGrdVd3IMAQND-9M28ZaeogmOJ35-qFajl0OI4b-CD2ZfLpEx8-2q_ELmpBczy9CFt26PvcKSOGoxiDDX7WzODKyV_xuDhHkTqBX5pye7NkOF8TohlF65H7ZKGLYtYG_gt8ONDTvLo92kxp7df0yd7OsTUhr6EHWV1HzXpiSAV1BIASGCtmjJ1SU3ugLLxq0u6wCQAMCq2dSQSRp1S0zzoNg',
+        womenJacket:
+          'https://lh3.googleusercontent.com/aida/ALJJyrDkAH2_ZWuZlZqTJRAEj9I2mHfDfx8BWjDXJcMDYQCmUjnR4r2THXF8Cy6kWzbXERIiwPhypk-vcZbjL_3MW8VGIWQLR9r580MUq6qgtz4ZvkoxlNsj-861aFvkUBHUgmgGymOewTWAR_yEhkkXRsEmDpDtZYKAnRdmelN4cWZP75Hv2L_sG4_l9XtDr6QGYW1UM3Kd6WYNo5wpOry0qqS6CXrCVbrX5AD_oeXswHeGEy_UfrsxPPlQLPUYNA',
+      };
+
+      const PRODUCTS = [
+        {
+          id: 'm-2',
+          slug: 'terracotta-heavyweight-fleece-hoodie',
+          name: 'Terracotta Heavyweight Fleece Hoodie',
+          subtitle: 'Unisex Hoodie',
+          eyebrow: 'Unisex Heavyweight Drop',
+          gender: 'men',
+          isUnisex: true,
+          isTrending: true,
+          category: 'Hoodies',
+          price: 1699,
+          mrp: 2499,
+          discount: '32% OFF',
+          rating: 4.8,
+          reviewCount: 142,
+          sku: 'THD-HD-402',
+          description:
+            'Cut in a relaxed boxy silhouette from 380 GSM brushed French terry cotton. Features a double-lined structured hood, dropped shoulders, and ribbed cuffs that hold their shape.',
+          img: IMAGES.menHoodie,
+          gallery: [IMAGES.menHoodie, IMAGES.menJacket, IMAGES.menTee, IMAGES.menShirt],
+          colors: [
+            { name: 'Burnt Terracotta', swatchClass: 'bg-burnt-orange' },
+            { name: 'Charcoal Black', swatchClass: 'bg-charcoal-black' },
+            { name: 'Warm Stone', swatchClass: 'bg-light-gray' },
+          ],
+          sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+          specs: [
+            'Fabric: 100% Combed Ring-Spun Cotton (380 GSM)',
+            'Fit: Relaxed Boxy Drop-Shoulder',
+            'Care: Cold machine wash, dry in shade',
+            'Origin: Made in Tiruppur, India',
+          ],
+        },
+        {
+          id: 'w-1',
+          slug: 'sienna-pleated-midi-wrap-dress',
+          name: 'Sienna Pleated Midi Wrap Dress',
+          subtitle: "Women's Dress",
+          eyebrow: "Women's Contemporary Edit",
+          gender: 'women',
+          isUnisex: false,
+          isTrending: true,
+          category: 'Dresses',
+          price: 1799,
+          mrp: 2399,
+          discount: '25% OFF',
+          rating: 4.9,
+          reviewCount: 98,
+          sku: 'THD-DR-214',
+          description:
+            'Fluid midi wrap silhouette crafted in breathable viscose-linen blend with knife-pleated movement, self-tie waist belt, and concealed side pockets.',
+          img: IMAGES.womenDress,
+          gallery: [IMAGES.womenDress, IMAGES.womenJacket, IMAGES.womenTop, IMAGES.womenKurti],
+          colors: [
+            { name: 'Burnt Sienna', swatchClass: 'bg-burnt-orange' },
+            { name: 'Charcoal Black', swatchClass: 'bg-charcoal-black' },
+            { name: 'Warm Ivory', swatchClass: 'bg-light-gray' },
+          ],
+          sizes: ['XS', 'S', 'M', 'L', 'XL'],
+          specs: [
+            'Fabric: 70% Viscose, 30% European Linen',
+            'Fit: Adjustable Wrap Waist, Midi Length',
+            'Care: Gentle machine wash or dry clean',
+            'Origin: Made in Bengaluru, India',
+          ],
+        },
+        {
+          id: 'm-1',
+          slug: 'studio-charcoal-oversized-tee',
+          name: 'Studio Charcoal Oversized Tee',
+          subtitle: "Men's T-Shirt",
+          eyebrow: 'Core Streetwear Essential',
+          gender: 'men',
+          isUnisex: true,
+          isTrending: true,
+          category: 'T-Shirts',
+          price: 699,
+          mrp: 999,
+          discount: '30% OFF',
+          rating: 4.7,
+          reviewCount: 215,
+          sku: 'THD-TS-108',
+          description:
+            'Engineered from 240 GSM combed cotton jersey with an enzyme bio-wash finish, high-density ribbed collar, and clean drop-shoulder drape.',
+          img: IMAGES.menTee,
+          gallery: [IMAGES.menTee, IMAGES.menHoodie, IMAGES.menJeans, IMAGES.menJacket],
+          colors: [
+            { name: 'Charcoal Black', swatchClass: 'bg-charcoal-black' },
+            { name: 'Warm Stone', swatchClass: 'bg-light-gray' },
+            { name: 'Burnt Terracotta', swatchClass: 'bg-burnt-orange' },
+          ],
+          sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+          specs: [
+            'Fabric: 100% Combed Cotton Jersey (240 GSM)',
+            'Fit: Boxy Oversized Fit',
+            'Care: Cold machine wash inside out',
+            'Origin: Made in Tiruppur, India',
+          ],
+        },
+        {
+          id: 'w-4',
+          slug: 'oatmeal-cropped-trench-blazer',
+          name: 'Oatmeal Cropped Trench Blazer',
+          subtitle: "Women's Jacket",
+          eyebrow: 'Tailored Outerwear',
+          gender: 'women',
+          isUnisex: false,
+          isTrending: true,
+          category: 'Jackets',
+          price: 2399,
+          mrp: 2999,
+          discount: '20% OFF',
+          rating: 4.8,
+          reviewCount: 64,
+          sku: 'THD-JK-311',
+          description:
+            'Architectural cropped trench jacket in structured cotton twill featuring horn-style buttons, storm flaps, and a breathable satin lining.',
+          img: IMAGES.womenJacket,
+          gallery: [IMAGES.womenJacket, IMAGES.womenTop, IMAGES.womenDress, IMAGES.menJeans],
+          colors: [
+            { name: 'Warm Oatmeal', swatchClass: 'bg-light-gray' },
+            { name: 'Charcoal Black', swatchClass: 'bg-charcoal-black' },
+          ],
+          sizes: ['XS', 'S', 'M', 'L', 'XL'],
+          specs: [
+            'Fabric: 100% Structured Cotton Twill (290 GSM)',
+            'Fit: Cropped Tailored Silhouette',
+            'Care: Dry clean recommended',
+            'Origin: Made in Mumbai, India',
+          ],
+        },
+        {
+          id: 'm-3',
+          slug: 'warm-linen-relaxed-shirt',
+          name: 'Warm Linen Relaxed Shirt',
+          subtitle: "Men's Shirt",
+          eyebrow: 'Resort & Everyday Edit',
+          gender: 'men',
+          isUnisex: false,
+          isNewArrival: true,
+          badge: 'NEW',
+          category: 'Shirts',
+          price: 1299,
+          mrp: 1799,
+          discount: '28% OFF',
+          rating: 4.7,
+          reviewCount: 79,
+          sku: 'THD-SH-119',
+          description:
+            'Airy cotton-linen shirt woven for humid Indian summers. Designed with a clean camp collar, mother-of-pearl buttons, and curved hem.',
+          img: IMAGES.menShirt,
+          gallery: [IMAGES.menShirt, IMAGES.menJeans, IMAGES.menTee, IMAGES.menJacket],
+          colors: [
+            { name: 'Warm Stone', swatchClass: 'bg-light-gray' },
+            { name: 'Charcoal Black', swatchClass: 'bg-charcoal-black' },
+          ],
+          sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+          specs: [
+            'Fabric: 55% Linen, 45% Organic Cotton',
+            'Fit: Relaxed Everyday Fit',
+            'Care: Cold gentle wash, steam press',
+            'Origin: Made in Jaipur, India',
+          ],
+        },
+        {
+          id: 'w-2',
+          slug: 'ivory-embroidered-straight-kurti',
+          name: 'Ivory Embroidered Straight Kurti',
+          subtitle: "Women's Kurti",
+          eyebrow: 'Artisanal Cotton Edit',
+          gender: 'women',
+          isUnisex: false,
+          isNewArrival: true,
+          badge: 'BEST SELLER',
+          category: 'Kurtis',
+          price: 999,
+          mrp: 1399,
+          discount: '29% OFF',
+          rating: 4.8,
+          reviewCount: 183,
+          sku: 'THD-KT-205',
+          description:
+            'Minimalist straight-cut kurti crafted in breathable mul-lined cotton with tonal thread embroidery along the placket and cuffs.',
+          img: IMAGES.womenKurti,
+          gallery: [IMAGES.womenKurti, IMAGES.womenDress, IMAGES.womenTop, IMAGES.womenJacket],
+          colors: [
+            { name: 'Warm Ivory', swatchClass: 'bg-light-gray' },
+            { name: 'Burnt Sienna', swatchClass: 'bg-burnt-orange' },
+          ],
+          sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+          specs: [
+            'Fabric: 100% Combed Mul Cotton with Lining',
+            'Fit: Straight Calf-Length Cut',
+            'Care: Hand wash cold separately',
+            'Origin: Made in Jaipur, India',
+          ],
+        },
+        {
+          id: 'm-5',
+          slug: 'indigo-straight-selvedge-jeans',
+          name: 'Indigo Straight Selvedge Jeans',
+          subtitle: "Men's Jeans",
+          eyebrow: 'Denim Atelier',
+          gender: 'men',
+          isUnisex: true,
+          isNewArrival: true,
+          badge: 'BEST SELLER',
+          category: 'Jeans',
+          price: 1899,
+          mrp: 2499,
+          discount: '24% OFF',
+          rating: 4.7,
+          reviewCount: 128,
+          sku: 'THD-JN-501',
+          description:
+            '13 oz raw-rinse indigo denim with a classic straight leg, antique brass rivets, and clean selvedge outseam built to break in naturally.',
+          img: IMAGES.menJeans,
+          gallery: [IMAGES.menJeans, IMAGES.menHoodie, IMAGES.menShirt, IMAGES.menJacket],
+          colors: [
+            { name: 'Deep Indigo', swatchClass: 'bg-charcoal-black' },
+            { name: 'Washed Stone', swatchClass: 'bg-light-gray' },
+          ],
+          sizes: ['28', '30', '32', '34', '36'],
+          specs: [
+            'Fabric: 100% Cotton 13 oz Selvedge Denim',
+            'Fit: Mid-Rise Straight Leg',
+            'Care: Cold wash inside out, hang dry',
+            'Origin: Made in Ahmedabad, India',
+          ],
+        },
+        {
+          id: 'w-3',
+          slug: 'charcoal-ribbed-mock-neck-top',
+          name: 'Charcoal Ribbed Mock-Neck Top',
+          subtitle: "Women's Top",
+          eyebrow: 'Studio Knitwear',
+          gender: 'women',
+          isUnisex: false,
+          isNewArrival: true,
+          category: 'Tops',
+          price: 799,
+          mrp: 999,
+          discount: '20% OFF',
+          rating: 4.7,
+          reviewCount: 91,
+          sku: 'THD-TP-112',
+          description:
+            'Second-skin 2x2 ribbed modal-cotton top with a clean mock neckline and breathable stretch that pairs effortlessly with tailored trousers or denim.',
+          img: IMAGES.womenTop,
+          gallery: [IMAGES.womenTop, IMAGES.womenJacket, IMAGES.womenDress, IMAGES.menJeans],
+          colors: [
+            { name: 'Charcoal Black', swatchClass: 'bg-charcoal-black' },
+            { name: 'Warm Stone', swatchClass: 'bg-light-gray' },
+            { name: 'Burnt Sienna', swatchClass: 'bg-burnt-orange' },
+          ],
+          sizes: ['XS', 'S', 'M', 'L', 'XL'],
+          specs: [
+            'Fabric: 95% Modal Cotton, 5% Elastane',
+            'Fit: Sculpted Slim Fit',
+            'Care: Machine wash cold, dry flat',
+            'Origin: Made in Tiruppur, India',
+          ],
+        },
+        {
+          id: 'm-4',
+          slug: 'cropped-charcoal-bomber-jacket',
+          name: 'Cropped Charcoal Bomber Jacket',
+          subtitle: "Men's Jacket",
+          eyebrow: 'Outerwear Drop',
+          gender: 'men',
+          isUnisex: true,
+          category: 'Jackets',
+          price: 2999,
+          mrp: 3999,
+          discount: '25% OFF',
+          rating: 4.8,
+          reviewCount: 74,
+          sku: 'THD-JK-410',
+          description:
+            'Water-repellent matte twill bomber with subtle volume at the sleeves, two-way brushed metal zip, and quilted interior pocket.',
+          img: IMAGES.menJacket,
+          gallery: [IMAGES.menJacket, IMAGES.menHoodie, IMAGES.menTee, IMAGES.menJeans],
+          colors: [
+            { name: 'Charcoal Black', swatchClass: 'bg-charcoal-black' },
+            { name: 'Burnt Terracotta', swatchClass: 'bg-burnt-orange' },
+          ],
+          sizes: ['S', 'M', 'L', 'XL'],
+          specs: [
+            'Fabric: Heavyweight Water-Repellent Cotton-Nylon Twill',
+            'Fit: Cropped Boxy Silhouette',
+            'Care: Spot clean or dry clean',
+            'Origin: Made in Bengaluru, India',
+          ],
+        },
+        {
+          id: 'm-6',
+          slug: 'essential-supima-crewneck-tee',
+          name: 'Essential Supima Crewneck Tee',
+          subtitle: "Men's T-Shirt",
+          eyebrow: 'Daily Rotation',
+          gender: 'men',
+          isUnisex: false,
+          category: 'T-Shirts',
+          price: 499,
+          mrp: 699,
+          discount: '29% OFF',
+          rating: 4.6,
+          reviewCount: 310,
+          sku: 'THD-TS-102',
+          description:
+            'Ultra-soft extra-long staple cotton crewneck engineered for daily layering with zero-torque seams and lasting color retention.',
+          img: IMAGES.menTee,
+          gallery: [IMAGES.menTee, IMAGES.menShirt, IMAGES.menJeans],
+          colors: [
+            { name: 'Charcoal Black', swatchClass: 'bg-charcoal-black' },
+            { name: 'Warm Stone', swatchClass: 'bg-light-gray' },
+          ],
+          sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+          specs: [
+            'Fabric: 100% Supima Cotton (200 GSM)',
+            'Fit: Regular Tailored Fit',
+            'Care: Machine wash cold',
+            'Origin: Made in Tiruppur, India',
+          ],
+        },
+        {
+          id: 'm-7',
+          slug: 'loopback-terry-sweatshirt',
+          name: 'Loopback Terry Sweatshirt',
+          subtitle: 'Unisex Sweatshirt',
+          eyebrow: 'Campus Staples',
+          gender: 'men',
+          isUnisex: true,
+          category: 'Sweatshirts',
+          price: 1199,
+          mrp: 1599,
+          discount: '25% OFF',
+          rating: 4.7,
+          reviewCount: 88,
+          sku: 'THD-SW-304',
+          description:
+            'All-season 320 GSM loopback French terry crewneck with tonal V-stitch collar detail and relaxed drop shoulders.',
+          img: IMAGES.menHoodie,
+          gallery: [IMAGES.menHoodie, IMAGES.menTee, IMAGES.menJeans],
+          colors: [
+            { name: 'Burnt Terracotta', swatchClass: 'bg-burnt-orange' },
+            { name: 'Warm Stone', swatchClass: 'bg-light-gray' },
+          ],
+          sizes: ['XS', 'S', 'M', 'L', 'XL'],
+          specs: [
+            'Fabric: 100% Loopback Cotton (320 GSM)',
+            'Fit: Relaxed Unisex Fit',
+            'Care: Cold wash, lay flat to dry',
+            'Origin: Made in Tiruppur, India',
+          ],
+        },
+        {
+          id: 'm-8',
+          slug: 'tailored-pleated-chino-trousers',
+          name: 'Tailored Pleated Chino Trousers',
+          subtitle: "Men's Trousers",
+          eyebrow: 'Smart Casuals',
+          gender: 'men',
+          isUnisex: false,
+          category: 'Trousers',
+          price: 1499,
+          mrp: 1999,
+          discount: '25% OFF',
+          rating: 4.6,
+          reviewCount: 62,
+          sku: 'THD-TR-512',
+          description:
+            'Single-pleated relaxed tapered chinos cut from peached cotton twill with an elasticated back waistband for all-day comfort.',
+          img: IMAGES.menJeans,
+          gallery: [IMAGES.menJeans, IMAGES.menShirt, IMAGES.menJacket],
+          colors: [
+            { name: 'Charcoal Black', swatchClass: 'bg-charcoal-black' },
+            { name: 'Warm Stone', swatchClass: 'bg-light-gray' },
+          ],
+          sizes: ['28', '30', '32', '34', '36'],
+          specs: [
+            'Fabric: 98% Peached Cotton Twill, 2% Elastane',
+            'Fit: Relaxed Tapered with Single Pleat',
+            'Care: Machine wash cold',
+            'Origin: Made in Bengaluru, India',
+          ],
+        },
+        {
+          id: 'm-9',
+          slug: 'oxford-button-down-shirt',
+          name: 'Oxford Button-Down Shirt',
+          subtitle: "Men's Shirt",
+          eyebrow: 'Studio Classics',
+          gender: 'men',
+          isUnisex: false,
+          category: 'Shirts',
+          price: 1099,
+          mrp: 1499,
+          discount: '27% OFF',
+          rating: 4.8,
+          reviewCount: 112,
+          sku: 'THD-SH-124',
+          description:
+            'Crisp garment-washed Oxford weave shirt with a softly rolled button-down collar and box-pleated back yoke.',
+          img: IMAGES.menShirt,
+          gallery: [IMAGES.menShirt, IMAGES.menJacket, IMAGES.menJeans],
+          colors: [
+            { name: 'Warm Stone', swatchClass: 'bg-light-gray' },
+            { name: 'Charcoal Black', swatchClass: 'bg-charcoal-black' },
+          ],
+          sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+          specs: [
+            'Fabric: 100% Heavyweight Oxford Cotton',
+            'Fit: Classic Tailored Fit',
+            'Care: Machine wash warm, tumble low',
+            'Origin: Made in Mumbai, India',
+          ],
+        },
+        {
+          id: 'm-10',
+          slug: 'boxy-heavyweight-drop-shoulder-tee',
+          name: 'Boxy Heavyweight Drop-Shoulder Tee',
+          subtitle: 'Unisex T-Shirt',
+          eyebrow: 'Streetwear Archive',
+          gender: 'men',
+          isUnisex: true,
+          category: 'T-Shirts',
+          price: 899,
+          mrp: 1299,
+          discount: '31% OFF',
+          rating: 4.8,
+          reviewCount: 156,
+          sku: 'THD-TS-115',
+          description:
+            'Ultra-dense 280 GSM structured jersey tee with wide sleeves and a clean cropped body length that sits right at the hip.',
+          img: IMAGES.menTee,
+          gallery: [IMAGES.menTee, IMAGES.menHoodie, IMAGES.menJacket],
+          colors: [
+            { name: 'Charcoal Black', swatchClass: 'bg-charcoal-black' },
+            { name: 'Burnt Terracotta', swatchClass: 'bg-burnt-orange' },
+          ],
+          sizes: ['XS', 'S', 'M', 'L', 'XL'],
+          specs: [
+            'Fabric: 100% Combed Heavy Jersey (280 GSM)',
+            'Fit: Boxy Drop-Shoulder',
+            'Care: Cold wash inside out',
+            'Origin: Made in Tiruppur, India',
+          ],
+        },
+        {
+          id: 'm-11',
+          slug: 'washed-charcoal-zip-hoodie',
+          name: 'Washed Charcoal Zip Hoodie',
+          subtitle: 'Unisex Hoodie',
+          eyebrow: 'Fleece Layers',
+          gender: 'men',
+          isUnisex: true,
+          category: 'Hoodies',
+          price: 1999,
+          mrp: 2499,
+          discount: '20% OFF',
+          rating: 4.7,
+          reviewCount: 84,
+          sku: 'THD-HD-409',
+          description:
+            'Vintage enzyme-washed full-zip hoodie with heavyweight antique silver zipper, split kangaroo pockets, and tonal stitching.',
+          img: IMAGES.menHoodie,
+          gallery: [IMAGES.menHoodie, IMAGES.menJacket, IMAGES.menTee],
+          colors: [
+            { name: 'Charcoal Black', swatchClass: 'bg-charcoal-black' },
+            { name: 'Burnt Terracotta', swatchClass: 'bg-burnt-orange' },
+          ],
+          sizes: ['S', 'M', 'L', 'XL', 'XXL'],
+          specs: [
+            'Fabric: 100% Fleece Cotton (360 GSM)',
+            'Fit: Oversized Zip Fit',
+            'Care: Cold wash, zip closed before washing',
+            'Origin: Made in Tiruppur, India',
+          ],
+        },
+        {
+          id: 'm-12',
+          slug: 'utility-twill-overshirt-jacket',
+          name: 'Utility Twill Overshirt Jacket',
+          subtitle: "Men's Jacket",
+          eyebrow: 'Workwear Edit',
+          gender: 'men',
+          isUnisex: true,
+          category: 'Jackets',
+          price: 2199,
+          mrp: 2899,
+          discount: '24% OFF',
+          rating: 4.9,
+          reviewCount: 95,
+          sku: 'THD-JK-418',
+          description:
+            'Versatile shacket-style layering piece cut from brushed cavalry twill with dual bellows chest pockets and corozo nut buttons.',
+          img: IMAGES.menJacket,
+          gallery: [IMAGES.menJacket, IMAGES.menShirt, IMAGES.menJeans],
+          colors: [
+            { name: 'Charcoal Black', swatchClass: 'bg-charcoal-black' },
+            { name: 'Warm Stone', swatchClass: 'bg-light-gray' },
+          ],
+          sizes: ['S', 'M', 'L', 'XL'],
+          specs: [
+            'Fabric: 100% Brushed Cotton Cavalry Twill',
+            'Fit: Boxy Layering Fit',
+            'Care: Cold wash gentle cycle',
+            'Origin: Made in Bengaluru, India',
+          ],
+        },
+        {
+          id: 'w-5',
+          slug: 'chanderi-festive-kurta-set',
+          name: 'Chanderi Festive Kurta Set',
+          subtitle: "Women's Ethnic Wear",
+          eyebrow: 'Contemporary Indian',
+          gender: 'women',
+          isUnisex: false,
+          category: 'Ethnic Wear',
+          price: 1499,
+          mrp: 1999,
+          discount: '25% OFF',
+          rating: 4.9,
+          reviewCount: 131,
+          sku: 'THD-ET-220',
+          description:
+            'Lustrous handloom-inspired Chanderi silk-cotton kurta paired with relaxed straight palazzos and delicate zari piping.',
+          img: IMAGES.womenKurti,
+          gallery: [IMAGES.womenKurti, IMAGES.womenDress, IMAGES.womenJacket],
+          colors: [
+            { name: 'Warm Ivory', swatchClass: 'bg-light-gray' },
+            { name: 'Burnt Sienna', swatchClass: 'bg-burnt-orange' },
+          ],
+          sizes: ['XS', 'S', 'M', 'L', 'XL'],
+          specs: [
+            'Fabric: Chanderi Cotton-Silk Blend with Mul Lining',
+            'Fit: Relaxed Straight Set',
+            'Care: Dry clean only',
+            'Origin: Made in Jaipur, India',
+          ],
+        },
+        {
+          id: 'w-6',
+          slug: 'high-rise-wide-leg-denim',
+          name: 'High-Rise Wide-Leg Denim',
+          subtitle: "Women's Jeans",
+          eyebrow: 'Denim Atelier',
+          gender: 'women',
+          isUnisex: false,
+          category: 'Jeans',
+          price: 1699,
+          mrp: 2199,
+          discount: '23% OFF',
+          rating: 4.7,
+          reviewCount: 104,
+          sku: 'THD-JN-520',
+          description:
+            'Flattering high-waisted wide-leg denim crafted from non-stretch rigid cotton that drapes cleanly over sneakers or boots.',
+          img: IMAGES.menJeans,
+          gallery: [IMAGES.menJeans, IMAGES.womenTop, IMAGES.womenJacket],
+          colors: [
+            { name: 'Deep Indigo', swatchClass: 'bg-charcoal-black' },
+            { name: 'Warm Stone', swatchClass: 'bg-light-gray' },
+          ],
+          sizes: ['26', '28', '30', '32', '34'],
+          specs: [
+            'Fabric: 100% Cotton 12.5 oz Denim',
+            'Fit: High-Rise Wide Leg',
+            'Care: Cold machine wash',
+            'Origin: Made in Ahmedabad, India',
+          ],
+        },
+        {
+          id: 'w-7',
+          slug: 'a-line-satin-midi-skirt',
+          name: 'A-Line Satin Midi Skirt',
+          subtitle: "Women's Skirt",
+          eyebrow: 'Evening Minimalism',
+          gender: 'women',
+          isUnisex: false,
+          category: 'Skirts',
+          price: 1199,
+          mrp: 1599,
+          discount: '25% OFF',
+          rating: 4.6,
+          reviewCount: 58,
+          sku: 'THD-SK-230',
+          description:
+            'Bias-cut matte satin midi skirt with a clean concealed elastic waistband for fluid movement from desk to dinner.',
+          img: IMAGES.womenDress,
+          gallery: [IMAGES.womenDress, IMAGES.womenTop, IMAGES.womenJacket],
+          colors: [
+            { name: 'Burnt Sienna', swatchClass: 'bg-burnt-orange' },
+            { name: 'Charcoal Black', swatchClass: 'bg-charcoal-black' },
+          ],
+          sizes: ['XS', 'S', 'M', 'L', 'XL'],
+          specs: [
+            'Fabric: Matte Viscose Crepe Satin',
+            'Fit: Bias-Cut A-Line Midi',
+            'Care: Hand wash cold',
+            'Origin: Made in Mumbai, India',
+          ],
+        },
+        {
+          id: 'w-8',
+          slug: 'linen-tiered-summer-dress',
+          name: 'Linen Tiered Summer Dress',
+          subtitle: "Women's Dress",
+          eyebrow: 'Warm Weather Edit',
+          gender: 'women',
+          isUnisex: false,
+          category: 'Dresses',
+          price: 1599,
+          mrp: 2099,
+          discount: '24% OFF',
+          rating: 4.8,
+          reviewCount: 77,
+          sku: 'THD-DR-245',
+          description:
+            'Breezy square-neck tiered midi dress cut from washed European linen-cotton with adjustable shoulder ties and deep side pockets.',
+          img: IMAGES.womenDress,
+          gallery: [IMAGES.womenDress, IMAGES.womenKurti, IMAGES.womenTop],
+          colors: [
+            { name: 'Warm Stone', swatchClass: 'bg-light-gray' },
+            { name: 'Burnt Sienna', swatchClass: 'bg-burnt-orange' },
+          ],
+          sizes: ['XS', 'S', 'M', 'L', 'XL'],
+          specs: [
+            'Fabric: 60% Linen, 40% Organic Cotton',
+            'Fit: Relaxed Tiered Silhouette',
+            'Care: Gentle cold wash',
+            'Origin: Made in Bengaluru, India',
+          ],
+        },
+        {
+          id: 'w-9',
+          slug: 'block-print-cotton-kurti',
+          name: 'Block-Print Cotton Kurti',
+          subtitle: "Women's Kurti",
+          eyebrow: 'Everyday Craft',
+          gender: 'women',
+          isUnisex: false,
+          category: 'Kurtis',
+          price: 699,
+          mrp: 999,
+          discount: '30% OFF',
+          rating: 4.7,
+          reviewCount: 149,
+          sku: 'THD-KT-209',
+          description:
+            'Hand-block-inspired minimal geometric print kurti in airy cambric cotton with three-quarter sleeves and side slits.',
+          img: IMAGES.womenKurti,
+          gallery: [IMAGES.womenKurti, IMAGES.womenTop, IMAGES.womenDress],
+          colors: [
+            { name: 'Warm Ivory', swatchClass: 'bg-light-gray' },
+            { name: 'Charcoal Black', swatchClass: 'bg-charcoal-black' },
+          ],
+          sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+          specs: [
+            'Fabric: 100% Cotton Cambric',
+            'Fit: Regular Straight Fit',
+            'Care: Cold wash separately',
+            'Origin: Made in Jaipur, India',
+          ],
+        },
+        {
+          id: 'w-10',
+          slug: 'boxy-cropped-poplin-shirt',
+          name: 'Boxy Cropped Poplin Shirt',
+          subtitle: "Women's Top",
+          eyebrow: 'Modern Tailoring',
+          gender: 'women',
+          isUnisex: false,
+          category: 'Tops',
+          price: 899,
+          mrp: 1199,
+          discount: '25% OFF',
+          rating: 4.6,
+          reviewCount: 68,
+          sku: 'THD-TP-128',
+          description:
+            'Crisp high-count cotton poplin shirt cropped to sit cleanly above high-rise trousers, finished with concealed placket.',
+          img: IMAGES.womenTop,
+          gallery: [IMAGES.womenTop, IMAGES.womenJacket, IMAGES.menJeans],
+          colors: [
+            { name: 'Warm Ivory', swatchClass: 'bg-light-gray' },
+            { name: 'Charcoal Black', swatchClass: 'bg-charcoal-black' },
+          ],
+          sizes: ['XS', 'S', 'M', 'L', 'XL'],
+          specs: [
+            'Fabric: 100% Crisp Cotton Poplin',
+            'Fit: Boxy Cropped Cut',
+            'Care: Machine wash cold, warm iron',
+            'Origin: Made in Mumbai, India',
+          ],
+        },
+        {
+          id: 'w-11',
+          slug: 'wool-blend-belted-coat',
+          name: 'Wool-Blend Belted Coat',
+          subtitle: "Women's Jacket",
+          eyebrow: 'Autumn / Winter Atelier',
+          gender: 'women',
+          isUnisex: false,
+          category: 'Jackets',
+          price: 3299,
+          mrp: 3999,
+          discount: '18% OFF',
+          rating: 4.9,
+          reviewCount: 53,
+          sku: 'THD-JK-329',
+          description:
+            'Longline double-breasted overcoat in brushed wool-blend felt with wide notch lapels and removable waist tie.',
+          img: IMAGES.womenJacket,
+          gallery: [IMAGES.womenJacket, IMAGES.womenDress, IMAGES.womenTop],
+          colors: [
+            { name: 'Warm Oatmeal', swatchClass: 'bg-light-gray' },
+            { name: 'Charcoal Black', swatchClass: 'bg-charcoal-black' },
+          ],
+          sizes: ['XS', 'S', 'M', 'L', 'XL'],
+          specs: [
+            'Fabric: 50% Brushed Wool, 50% Recycled Poly-Twill',
+            'Fit: Relaxed Longline Overcoat',
+            'Care: Dry clean only',
+            'Origin: Made in Mumbai, India',
+          ],
+        },
+        {
+          id: 'w-12',
+          slug: 'minimalist-chikankari-tunic',
+          name: 'Minimalist Chikankari Tunic',
+          subtitle: "Women's Ethnic Wear",
+          eyebrow: 'Heritage Reimagined',
+          gender: 'women',
+          isUnisex: false,
+          category: 'Ethnic Wear',
+          price: 1299,
+          mrp: 1699,
+          discount: '24% OFF',
+          rating: 4.8,
+          reviewCount: 118,
+          sku: 'THD-ET-235',
+          description:
+            'Soft voile cotton tunic adorned with subtle tone-on-tone shadow-work embroidery and Mandarin collar.',
+          img: IMAGES.womenKurti,
+          gallery: [IMAGES.womenKurti, IMAGES.womenDress, IMAGES.womenTop],
+          colors: [
+            { name: 'Warm Ivory', swatchClass: 'bg-light-gray' },
+            { name: 'Burnt Sienna', swatchClass: 'bg-burnt-orange' },
+          ],
+          sizes: ['XS', 'S', 'M', 'L', 'XL'],
+          specs: [
+            'Fabric: 100% Fine Cotton Voile',
+            'Fit: Relaxed Tunic Fit',
+            'Care: Gentle hand wash',
+            'Origin: Made in Lucknow, India',
+          ],
+        },
+      ];
+
+      const MENS_CATEGORIES = ['All', 'T-Shirts', 'Shirts', 'Hoodies', 'Sweatshirts', 'Jeans', 'Trousers', 'Jackets'];
+      const WOMENS_CATEGORIES = ['All', 'Tops', 'Dresses', 'Kurtis', 'Jeans', 'Skirts', 'Ethnic Wear', 'Jackets'];
+      const UNISEX_CATEGORIES = ['All', 'T-Shirts', 'Hoodies', 'Sweatshirts', 'Jeans', 'Jackets'];
+
+      const formatINR = (amount) => `₹${Number(amount || 0).toLocaleString('en-IN')}`;
+      const getProductBySlug = (slug) => PRODUCTS.find((p) => p.slug === slug || p.id === slug) || PRODUCTS[0];
+
+      // --- Hash Router Helpers ---
+      function parseHash() {
+        const raw = window.location.hash.replace(/^#/, '') || '/';
+        const [pathPart, queryPart] = raw.split('?');
+        return {
+          path: pathPart || '/',
+          params: new URLSearchParams(queryPart || ''),
+        };
+      }
+
+      const RouterContext = createContext(null);
+
+      function RouterProvider({ children }) {
+        const [route, setRoute] = useState(parseHash);
+
+        useEffect(() => {
+          const onHashChange = () => setRoute(parseHash());
+          window.addEventListener('hashchange', onHashChange);
+          return () => window.removeEventListener('hashchange', onHashChange);
+        }, []);
+
+        const navigate = (to) => {
+          const target = to.startsWith('#') ? to : `#${to}`;
+          if (window.location.hash === target) {
+            setRoute(parseHash());
+          } else {
+            window.location.hash = target;
+          }
+          window.scrollTo(0, 0);
+        };
+
+        return (
+          <RouterContext.Provider value={{ route, navigate }}>
+            {children}
+          </RouterContext.Provider>
+        );
+      }
+
+      const useRouter = () => useContext(RouterContext);
+
+      function Link({ to, className = '', onClick, children, ...rest }) {
+        const { navigate } = useRouter();
+        const href = to.startsWith('#') ? to : `#${to}`;
+        return (
+          <a
+            href={href}
+            className={className}
+            onClick={(e) => {
+              if (onClick) onClick(e);
+              if (!e.defaultPrevented) {
+                e.preventDefault();
+                navigate(to);
+              }
+            }}
+            {...rest}
+          >
+            {children}
+          </a>
+        );
+      }
+
+      // --- Store Context ---
+      const StoreContext = createContext(null);
+      const STORAGE_KEY = 'threadly_store_v1';
+
+      const DEFAULT_CART = [
+        {
+          key: 'm-2::M::Burnt Terracotta',
+          productId: 'm-2',
+          slug: 'terracotta-heavyweight-fleece-hoodie',
+          name: 'Terracotta Heavyweight Fleece Hoodie',
+          size: 'M',
+          color: 'Burnt Terracotta',
+          price: 1699,
+          qty: 1,
+          img: IMAGES.menHoodie,
+        },
+        {
+          key: 'w-1::S::Burnt Sienna',
+          productId: 'w-1',
+          slug: 'sienna-pleated-midi-wrap-dress',
+          name: 'Sienna Pleated Midi Wrap Dress',
+          size: 'S',
+          color: 'Burnt Sienna',
+          price: 1799,
+          qty: 1,
+          img: IMAGES.womenDress,
+        },
+        {
+          key: 'm-1::L::Charcoal Black',
+          productId: 'm-1',
+          slug: 'studio-charcoal-oversized-tee',
+          name: 'Studio Charcoal Oversized Tee',
+          size: 'L',
+          color: 'Charcoal Black',
+          price: 699,
+          qty: 1,
+          img: IMAGES.menTee,
+        },
+      ];
+
+      function StoreProvider({ children }) {
+        const initial = useMemo(() => {
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            return raw ? JSON.parse(raw) : null;
+          } catch {
+            return null;
+          }
+        }, []);
+
+        const [cartItems, setCartItems] = useState(initial?.cartItems ?? DEFAULT_CART);
+        const [wishlistIds, setWishlistIds] = useState(initial?.wishlistIds ?? ['w-4', 'm-3', 'w-2', 'm-4']);
+        const [couponCode, setCouponCode] = useState(initial?.couponCode ?? '');
+        const [user, setUser] = useState(initial?.user ?? null);
+        const [toast, setToast] = useState(null);
+
+        useEffect(() => {
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify({ cartItems, wishlistIds, couponCode, user }));
+          } catch {}
+        }, [cartItems, wishlistIds, couponCode, user]);
+
+        useEffect(() => {
+          if (!toast) return undefined;
+          const t = setTimeout(() => setToast(null), 2400);
+          return () => clearTimeout(t);
+        }, [toast]);
+
+        const showToast = (message) => setToast({ id: Date.now(), message });
+
+        const addToCart = (product, options = {}) => {
+          const size = options.size || product.sizes?.[2] || product.sizes?.[0] || 'M';
+          const color = options.color || product.colors?.[0]?.name || 'Default';
+          const qty = Math.max(1, options.qty || 1);
+          const key = `${product.id}::${size}::${color}`;
+          setCartItems((prev) => {
+            const existing = prev.find((item) => item.key === key);
+            if (existing) return prev.map((item) => (item.key === key ? { ...item, qty: item.qty + qty } : item));
+            return [...prev, { key, productId: product.id, slug: product.slug, name: product.name, size, color, price: product.price, qty, img: product.img }];
+          });
+          showToast(`Added "${product.name}" (${size}) to bag`);
+        };
+
+        const updateCartQty = (key, delta) => {
+          setCartItems((prev) => prev.map((item) => (item.key === key ? { ...item, qty: Math.max(1, item.qty + delta) } : item)));
+        };
+        const removeFromCart = (key) => setCartItems((prev) => prev.filter((item) => item.key !== key));
+        const clearCart = () => { setCartItems([]); setCouponCode(''); };
+
+        const toggleWishlist = (product) => {
+          const exists = wishlistIds.includes(product.id);
+          setWishlistIds((prev) => (exists ? prev.filter((id) => id !== product.id) : [...prev, product.id]));
+          showToast(exists ? `Removed "${product.name}" from wishlist` : `Saved "${product.name}" to wishlist`);
+        };
+
+        const removeFromWishlist = (id) => setWishlistIds((prev) => prev.filter((x) => x !== id));
+        const clearWishlist = () => setWishlistIds([]);
+        const moveWishlistToCart = (product) => { addToCart(product); removeFromWishlist(product.id); };
+
+        const applyCouponCode = (raw) => {
+          const code = raw.trim().toUpperCase();
+          if (code === 'THREAD10') { setCouponCode('THREAD10'); return { ok: true, message: 'THREAD10 applied — 10% off your order!' }; }
+          if (code === 'SAVE20') { setCouponCode('SAVE20'); return { ok: true, message: 'SAVE20 applied — 20% off your order!' }; }
+          if (code === 'WELCOME15') { setCouponCode('WELCOME15'); return { ok: true, message: 'WELCOME15 applied — 15% off your order!' }; }
+          setCouponCode('');
+          return { ok: false, message: 'Invalid code. Try THREAD10, WELCOME15, or SAVE20.' };
+        };
+
+        const discountRate = couponCode === 'SAVE20' ? 0.2 : couponCode === 'WELCOME15' ? 0.15 : couponCode === 'THREAD10' ? 0.1 : 0;
+        const cartCount = cartItems.reduce((sum, item) => sum + item.qty, 0);
+        const subtotal = cartItems.reduce((sum, item) => sum + item.price * item.qty, 0);
+        const discountAmount = Math.round(subtotal * discountRate);
+        const shippingCost = subtotal === 0 || subtotal - discountAmount >= 999 ? 0 : 99;
+        const totalPayable = Math.max(0, subtotal - discountAmount + shippingCost);
+        const wishlistProducts = useMemo(() => wishlistIds.map((id) => PRODUCTS.find((p) => p.id === id)).filter(Boolean), [wishlistIds]);
+
+        return (
+          <StoreContext.Provider
+            value={{
+              cartItems, cartCount, subtotal, discountAmount, shippingCost, totalPayable, couponCode,
+              wishlistIds, wishlistProducts, user, toast, setUser, addToCart, updateCartQty,
+              removeFromCart, clearCart, toggleWishlist, removeFromWishlist, clearWishlist,
+              moveWishlistToCart, applyCouponCode, showToast,
+            }}
+          >
+            {children}
+          </StoreContext.Provider>
+        );
+      }
+
+      const useStore = () => useContext(StoreContext);
+
+      // --- Shared Components ---
+      function Navbar({ onSearchChange, searchValue }) {
+        const { cartCount, wishlistIds, user } = useStore();
+        const { route, navigate } = useRouter();
+        const [searchOpen, setSearchOpen] = useState(false);
+        const [mobileOpen, setMobileOpen] = useState(false);
+        const [localQuery, setLocalQuery] = useState('');
+
+        const effectiveQuery = searchValue !== undefined ? searchValue : localQuery;
+        const quickResults = useMemo(() => {
+          const q = effectiveQuery.trim().toLowerCase();
+          if (!q || onSearchChange) return [];
+          return PRODUCTS.filter(
+            (p) => p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || p.subtitle.toLowerCase().includes(q)
+          ).slice(0, 5);
+        }, [effectiveQuery, onSearchChange]);
+
+        const handleInput = (val) => (onSearchChange ? onSearchChange(val) : setLocalQuery(val));
+
+        const navClass = (target) =>
+          route.path === target
+            ? 'font-label text-label-lg uppercase tracking-wider text-light-on-surface border-b-2 border-light-primary pb-0.5'
+            : 'font-label text-label-lg uppercase tracking-wider text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change';
+
+        const scrollToSection = (id) => {
+          if (route.path !== '/') {
+            navigate('/');
+            setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }), 60);
+          } else {
+            document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+          }
+        };
+
+        return (
+          <>
+            <div className="bg-light-primary text-light-on-primary py-2 px-4 text-center">
+              <p className="font-label text-label-sm tracking-wider uppercase">
+                Free Express Shipping Across India on Orders Above ₹999 · Use Code <span className="font-mono text-burnt-orange">THREAD10</span>
+              </p>
+            </div>
+            <header className="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
+              <div className="max-w-[1280px] mx-auto px-4 md:px-6 lg:px-page-margin h-16 flex items-center justify-between gap-4">
+                <div className="flex items-center gap-3">
+                  <button type="button" aria-label="Open menu" onClick={() => setMobileOpen((p) => !p)} className="lg:hidden p-2 -ml-2 text-light-on-surface hover:bg-light-surface-container rounded-sm">
+                    <span className="material-symbols-outlined text-[22px]" aria-hidden="true">{mobileOpen ? 'close' : 'menu'}</span>
+                  </button>
+                  <Link to="/" className="font-headline text-headline-md tracking-tight text-light-on-surface font-bold">THREADLY</Link>
+                </div>
+
+                <nav aria-label="Primary" className="hidden lg:flex items-center gap-8">
+                  <Link to="/" className={navClass('/')}>Home</Link>
+                  <Link to="/men" className={navClass('/men')}>Men</Link>
+                  <Link to="/women" className={navClass('/women')}>Women</Link>
+                  <Link to="/unisex" className={navClass('/unisex')}>Unisex</Link>
+                  <button type="button" onClick={() => scrollToSection('featured-categories')} className="font-label text-label-lg uppercase tracking-wider text-light-on-surface-variant hover:text-light-on-surface transition-colors">Collections</button>
+                  <button type="button" onClick={() => scrollToSection('seasonal-sale')} className="font-label text-label-lg uppercase tracking-wider text-light-secondary hover:text-light-on-surface transition-colors">Sale</button>
+                </nav>
+
+                <div className="flex items-center gap-2 sm:gap-3">
+                  <button type="button" aria-label="Search products" onClick={() => setSearchOpen((p) => !p)} className="p-2 rounded-full text-light-on-surface hover:bg-light-surface-container">
+                    <span className="material-symbols-outlined text-[22px]" aria-hidden="true">search</span>
+                  </button>
+                  <Link to="/wishlist" aria-label="Wishlist" className="relative p-2 rounded-full text-light-on-surface hover:bg-light-surface-container">
+                    <span className="material-symbols-outlined text-[22px]" aria-hidden="true">favorite</span>
+                    {wishlistIds.length > 0 && <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-burnt-orange" />}
+                  </Link>
+                  <Link to="/auth" aria-label="Account" className="p-2 rounded-full text-light-on-surface hover:bg-light-surface-container inline-flex items-center gap-1.5">
+                    <span className="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+                    {user && <span className="hidden xl:inline font-label text-label-sm text-light-on-surface-variant">{user.name.split(' ')[0]}</span>}
+                  </Link>
+                  <Link to="/cart" aria-label={`Shopping cart with ${cartCount} items`} className="relative p-2 rounded-full text-light-on-surface hover:bg-light-surface-container">
+                    <span className="material-symbols-outlined text-[22px]" aria-hidden="true">shopping_bag</span>
+                    <span className="absolute -top-0.5 -right-0.5 inline-flex items-center justify-center min-w-5 h-5 px-1 rounded-full bg-light-secondary text-light-on-secondary text-[11px] font-label font-semibold tabular-nums">{cartCount}</span>
+                  </Link>
+                </div>
+              </div>
+
+              {searchOpen && (
+                <div className="border-t border-light-outline-variant bg-light-surface-container-low">
+                  <div className="max-w-[1280px] mx-auto px-4 md:px-6 lg:px-page-margin py-3">
+                    <form
+                      onSubmit={(e) => {
+                        e.preventDefault();
+                        if (!onSearchChange && effectiveQuery.trim()) {
+                          setSearchOpen(false);
+                          navigate(`/men?q=${encodeURIComponent(effectiveQuery.trim())}`);
+                        }
+                      }}
+                      className="flex items-center gap-3"
+                    >
+                      <span className="material-symbols-outlined text-[20px] text-light-on-surface-variant">search</span>
+                      <input
+                        type="search"
+                        autoFocus
+                        value={effectiveQuery}
+                        onChange={(e) => handleInput(e.target.value)}
+                        placeholder="Search oversized tees, hoodies, kurtis, denim..."
+                        className="w-full bg-transparent border-0 focus:ring-0 font-body text-body-md text-light-on-surface placeholder:text-light-outline"
+                      />
+                      <button type="button" onClick={() => { handleInput(''); setSearchOpen(false); }} className="p-1.5 text-light-on-surface-variant hover:text-light-on-surface">
+                        <span className="material-symbols-outlined text-[20px]">close</span>
+                      </button>
+                    </form>
+                    {quickResults.length > 0 && (
+                      <div className="mt-2 pt-2 border-t border-light-outline-variant divide-y divide-light-outline-variant">
+                        {quickResults.map((item) => (
+                          <Link key={item.id} to={`/product/${item.slug}`} onClick={() => setSearchOpen(false)} className="flex items-center gap-3 py-2 hover:bg-light-surface-container px-2 rounded-sm">
+                            <img src={item.img} alt={item.name} className="w-10 h-12 object-cover rounded-sm bg-light-surface-container" />
+                            <div className="flex-1 min-w-0">
+                              <p className="font-title text-title-md text-light-on-surface truncate">{item.name}</p>
+                              <p className="font-label text-label-sm text-light-on-surface-variant uppercase">{item.subtitle}</p>
+                            </div>
+                            <span className="font-label text-label-lg tabular-nums">{formatINR(item.price)}</span>
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {mobileOpen && (
+                <div className="lg:hidden border-t border-light-outline-variant bg-light-surface px-4 py-4 flex flex-col gap-3">
+                  <Link to="/" onClick={() => setMobileOpen(false)} className="font-label text-label-lg uppercase tracking-wider py-1">Home</Link>
+                  <Link to="/men" onClick={() => setMobileOpen(false)} className="font-label text-label-lg uppercase tracking-wider text-light-on-surface-variant py-1">Men</Link>
+                  <Link to="/women" onClick={() => setMobileOpen(false)} className="font-label text-label-lg uppercase tracking-wider text-light-on-surface-variant py-1">Women</Link>
+                  <Link to="/unisex" onClick={() => setMobileOpen(false)} className="font-label text-label-lg uppercase tracking-wider text-light-on-surface-variant py-1">Unisex</Link>
+                </div>
+              )}
+            </header>
+          </>
+        );
+      }
+
+      function Footer() {
+        return (
+          <footer className="bg-light-primary text-light-on-primary border-t border-light-outline-variant">
+            <div className="max-w-[1280px] mx-auto px-4 md:px-6 lg:px-page-margin py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+              <div className="flex flex-col gap-3">
+                <span className="font-headline text-headline-md font-bold">THREADLY</span>
+                <p className="font-body text-body-md text-light-surface-container">Wear Your Story. Modern, affordable editorial fashion for men, women, and unisex wardrobes.</p>
+                <p className="font-label text-label-sm text-light-surface-container mt-1">hello@threadly.in · +91 22 4890 1234</p>
+              </div>
+              <div className="flex flex-col gap-2.5">
+                <h3 className="font-label text-label-lg uppercase tracking-wider">Shop</h3>
+                <Link to="/men" className="font-body text-body-md text-light-surface-container hover:text-light-on-primary">Men's Collection</Link>
+                <Link to="/women" className="font-body text-body-md text-light-surface-container hover:text-light-on-primary">Women's Collection</Link>
+                <Link to="/unisex" className="font-body text-body-md text-light-surface-container hover:text-light-on-primary">Unisex Drops</Link>
+                <Link to="/" className="font-body text-body-md text-burnt-orange hover:underline">Seasonal Sale</Link>
+              </div>
+              <div className="flex flex-col gap-2.5">
+                <h3 className="font-label text-label-lg uppercase tracking-wider">Account &amp; Care</h3>
+                <Link to="/auth" className="font-body text-body-md text-light-surface-container hover:text-light-on-primary">Sign In / Register</Link>
+                <Link to="/wishlist" className="font-body text-body-md text-light-surface-container hover:text-light-on-primary">Saved Wishlist</Link>
+                <Link to="/cart" className="font-body text-body-md text-light-surface-container hover:text-light-on-primary">Shopping Bag</Link>
+                <Link to="/product/terracotta-heavyweight-fleece-hoodie" className="font-body text-body-md text-light-surface-container hover:text-light-on-primary">Size Guide &amp; Returns</Link>
+              </div>
+              <div className="flex flex-col gap-3">
+                <h3 className="font-label text-label-lg uppercase tracking-wider">Payments &amp; Social</h3>
+                <div className="flex flex-wrap gap-2">
+                  <span className="px-2.5 py-1 rounded-sm border border-light-outline text-label-sm font-mono">UPI</span>
+                  <span className="px-2.5 py-1 rounded-sm border border-light-outline text-label-sm font-mono">VISA</span>
+                  <span className="px-2.5 py-1 rounded-sm border border-light-outline text-label-sm font-mono">RuPay</span>
+                  <span className="px-2.5 py-1 rounded-sm border border-light-outline text-label-sm font-mono">COD</span>
+                </div>
+              </div>
+            </div>
+            <div className="border-t border-light-primary-container py-4 px-4 text-center">
+              <p className="font-label text-label-sm text-light-surface-container">© 2026 THREADLY Apparel Pvt. Ltd. Mumbai, India. All rights reserved.</p>
+            </div>
+          </footer>
+        );
+      }
+
+      function Layout({ children, onSearchChange, searchValue }) {
+        const { toast } = useStore();
+        return (
+          <div className="bg-light-surface text-light-on-surface font-body antialiased min-h-screen flex flex-col">
+            <Navbar onSearchChange={onSearchChange} searchValue={searchValue} />
+            <main className="flex-1 flex flex-col">{children}</main>
+            <Footer />
+            {toast && (
+              <div role="status" className="fixed bottom-5 right-5 z-50 px-4 py-3 rounded-sm bg-light-primary text-light-on-primary border border-light-primary-container font-label text-label-sm flex items-center gap-2">
+                <span className="material-symbols-outlined text-[18px] text-burnt-orange">check_circle</span>
+                <span>{toast.message}</span>
+              </div>
+            )}
+          </div>
+        );
+      }
+
+      function ProductCard({ product, onQuickView, showQuickView = false, compact = false }) {
+        const { wishlistIds, toggleWishlist, addToCart } = useStore();
+        const [justAdded, setJustAdded] = useState(false);
+        const isSaved = wishlistIds.includes(product.id);
+        const badgeText = product.badge || product.discount;
+        const isDarkBadge = product.badge === 'NEW' || product.badge === 'BEST SELLER';
+
+        const handleAdd = () => {
+          addToCart(product);
+          setJustAdded(true);
+          setTimeout(() => setJustAdded(false), 1200);
+        };
+
+        return (
+          <article className="bg-light-surface-container-lowest border border-light-outline-variant rounded-DEFAULT overflow-hidden flex flex-col h-full group">
+            <div className="relative aspect-[3/4] bg-light-surface-container overflow-hidden">
+              <Link to={`/product/${product.slug}`} className="block w-full h-full">
+                <img src={product.img} alt={product.name} className="w-full h-full object-cover transition-transform duration-image-zoom group-hover:scale-[1.03]" />
+              </Link>
+              {badgeText && (
+                <span className={`absolute top-3 left-3 px-2.5 py-0.5 rounded-full font-label text-label-sm uppercase ${isDarkBadge ? 'bg-light-primary text-light-on-primary' : 'bg-light-secondary text-light-on-secondary'}`}>
+                  {badgeText}
+                </span>
+              )}
+              <button
+                type="button"
+                onClick={() => toggleWishlist(product)}
+                aria-label={`Save ${product.name} to wishlist`}
+                className={`absolute top-3 right-3 w-9 h-9 rounded-full bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center hover:bg-light-surface-container ${isSaved ? 'text-burnt-orange' : 'text-light-on-surface'}`}
+              >
+                <span className="material-symbols-outlined text-[18px]" style={{ fontVariationSettings: isSaved ? "'FILL' 1" : "'FILL' 0" }}>favorite</span>
+              </button>
+              {showQuickView && onQuickView && (
+                <button
+                  type="button"
+                  onClick={() => onQuickView(product)}
+                  className="absolute bottom-3 left-3 right-3 py-2 rounded-sm bg-light-surface/95 border border-light-outline-variant text-light-on-surface font-label text-label-sm uppercase tracking-wider opacity-0 group-hover:opacity-100 transition-opacity"
+                >
+                  Quick View
+                </button>
+              )}
+            </div>
+
+            {compact ? (
+              <div className="p-4 flex flex-col flex-1 justify-between gap-3">
+                <div>
+                  <span className="font-label text-label-sm text-light-on-surface-variant uppercase">{product.subtitle}</span>
+                  <Link to={`/product/${product.slug}`} className="block font-title text-title-md text-light-on-surface mt-0.5 hover:underline">{product.name}</Link>
+                </div>
+                <div className="flex items-center justify-between pt-2">
+                  <span className="font-label text-label-lg tabular-nums">{formatINR(product.price)}</span>
+                  <button type="button" onClick={handleAdd} className="px-3.5 py-2 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm uppercase hover:bg-light-primary-container">
+                    {justAdded ? 'Added' : 'Add'}
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <div className="p-4 flex flex-col flex-1 justify-between gap-3">
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-1">
+                    <span className="font-label text-label-sm text-light-on-surface-variant uppercase">{product.subtitle}</span>
+                    <span className="inline-flex items-center gap-1 font-label text-label-sm tabular-nums">
+                      <span className="material-symbols-outlined text-[14px] text-burnt-orange" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
+                      {product.rating}
+                    </span>
+                  </div>
+                  <Link to={`/product/${product.slug}`} className="font-title text-title-md text-light-on-surface hover:underline">{product.name}</Link>
+                </div>
+                <div className="flex flex-col gap-3">
+                  <div className="flex items-center gap-2 tabular-nums">
+                    <span className="font-label text-label-lg">{formatINR(product.price)}</span>
+                    <span className="font-body text-body-md text-light-on-surface-variant line-through">{formatINR(product.mrp)}</span>
+                  </div>
+                  <button type="button" onClick={handleAdd} className="w-full py-2.5 rounded-sm bg-light-primary text-light-on-primary uppercase tracking-wider font-label text-label-sm hover:bg-light-primary-container transition-colors">
+                    {justAdded ? 'Added to Bag' : 'Add to Cart'}
+                  </button>
+                </div>
+              </div>
+            )}
+          </article>
+        );
+      }
+
+      function QuickViewModal({ product, onClose }) {
+        const { addToCart } = useStore();
+        const [selectedSize, setSelectedSize] = useState('M');
+        useEffect(() => { if (product) setSelectedSize(product.sizes?.[1] || product.sizes?.[0] || 'M'); }, [product]);
+        if (!product) return null;
+
+        return (
+          <div className="fixed inset-0 z-50 bg-light-on-surface/50 flex items-center justify-center p-4" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+            <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-DEFAULT max-w-2xl w-full overflow-hidden grid grid-cols-1 md:grid-cols-2">
+              <div className="aspect-[3/4] bg-light-surface-container">
+                <img src={product.img} alt={product.name} className="w-full h-full object-cover" />
+              </div>
+              <div className="p-6 flex flex-col justify-between gap-4">
+                <div>
+                  <div className="flex items-center justify-between">
+                    <span className="font-label text-label-sm uppercase text-light-on-surface-variant">{product.category}</span>
+                    <button type="button" onClick={onClose} className="p-1 text-light-on-surface-variant hover:text-light-on-surface">
+                      <span className="material-symbols-outlined text-[20px]">close</span>
+                    </button>
+                  </div>
+                  <h2 className="font-headline text-headline-md text-light-on-surface mt-2">{product.name}</h2>
+                  <div className="flex items-center gap-2 mt-2 tabular-nums">
+                    <span className="font-label text-label-lg">{formatINR(product.price)}</span>
+                    <span className="font-body text-body-md text-light-on-surface-variant line-through">{formatINR(product.mrp)}</span>
+                  </div>
+                  <p className="font-body text-body-md text-light-on-surface-variant mt-3">{product.description}</p>
+                  <div className="mt-4">
+                    <span className="font-label text-label-sm uppercase block mb-2">Select Size</span>
+                    <div className="flex flex-wrap gap-2">
+                      {product.sizes.map((size) => (
+                        <button key={size} type="button" onClick={() => setSelectedSize(size)} className={`px-3 py-1.5 rounded-sm border font-label text-label-sm ${size === selectedSize ? 'border-light-primary bg-light-primary text-light-on-primary' : 'border-light-outline-variant hover:border-light-primary'}`}>
+                          {size}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+                <div className="flex flex-col gap-2 pt-2">
+                  <button type="button" onClick={() => { addToCart(product, { size: selectedSize }); onClose(); }} className="w-full py-3 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg uppercase tracking-wider hover:bg-light-primary-container">Add to Cart</button>
+                  <Link to={`/product/${product.slug}`} onClick={onClose} className="w-full py-2.5 text-center rounded-sm border border-light-outline-variant font-label text-label-sm uppercase tracking-wider hover:bg-light-surface-container">View Full Details</Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      }
+
+      // --- Pages ---
+      function HomePage() {
+        const [email, setEmail] = useState('');
+        const [subscribed, setSubscribed] = useState(false);
+        const trending = PRODUCTS.filter((p) => p.isTrending).slice(0, 4);
+        const arrivals = PRODUCTS.filter((p) => p.isNewArrival).slice(0, 4);
+        const categories = [
+          { title: "Men's Streetwear", img: IMAGES.menHoodie, to: '/men' },
+          { title: "Women's Dresses", img: IMAGES.womenDress, to: '/women' },
+          { title: 'Contemporary Kurtis', img: IMAGES.womenKurti, to: '/women?cat=Kurtis' },
+          { title: 'Outerwear & Jackets', img: IMAGES.menJacket, to: '/men?cat=Jackets' },
+        ];
+        const testimonials = [
+          { quote: 'The 380 GSM terracotta hoodie feels like a luxury label at a college-friendly price. Zero shrinkage after three washes.', name: 'Rohan Kulkarni', meta: 'Pune · Verified Buyer' },
+          { quote: 'Finally a brand that nails minimal Indian kurtis and western dresses in the same store. Delivery to Bengaluru took 2 days.', name: 'Ananya Nair', meta: 'Bengaluru · Verified Buyer' },
+          { quote: 'The studio charcoal tee has the cleanest boxy drape. Ordered one in M and immediately came back for two more colors.', name: 'Kabir Mehta', meta: 'Mumbai · Verified Buyer' },
+        ];
+
+        return (
+          <Layout>
+            <section className="bg-light-surface-container-low border-b border-light-outline-variant">
+              <div className="max-w-[1280px] mx-auto px-4 md:px-6 lg:px-page-margin py-10 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div className="lg:col-span-5 flex flex-col items-start gap-6">
+                  <span className="inline-flex items-center px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm uppercase tracking-wider">Autumn / Winter Drop 2026</span>
+                  <h1 className="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface">STYLE THAT SPEAKS.</h1>
+                  <p className="font-body text-body-lg text-light-on-surface-variant max-w-md">Discover your style. Define your identity. Contemporary streetwear and everyday essentials crafted for modern Indian wardrobes.</p>
+                  <div className="flex flex-wrap items-center gap-4 pt-2">
+                    <Link to="/men" className="inline-flex items-center justify-center px-7 py-3.5 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg uppercase tracking-wider hover:bg-light-primary-container">SHOP MEN</Link>
+                    <Link to="/women" className="inline-flex items-center justify-center px-7 py-3.5 rounded-sm border border-light-primary bg-light-surface text-light-primary font-label text-label-lg uppercase tracking-wider hover:bg-light-surface-container">SHOP WOMEN</Link>
+                  </div>
+                  <div className="flex items-center gap-6 pt-2 text-light-on-surface-variant">
+                    <div className="flex items-center gap-2"><span className="material-symbols-outlined text-[18px]">verified</span><span className="font-label text-label-sm">100% Combed Cotton</span></div>
+                    <div className="flex items-center gap-2"><span className="material-symbols-outlined text-[18px]">autorenew</span><span className="font-label text-label-sm">15-Day Easy Returns</span></div>
+                  </div>
+                </div>
+                <div className="lg:col-span-7">
+                  <div className="aspect-[16/10] w-full overflow-hidden rounded-DEFAULT bg-light-surface-container border border-light-outline-variant">
+                    <img src={IMAGES.heroEditorial} alt="THREADLY Editorial Collection" className="w-full h-full object-cover" />
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section id="featured-categories" className="max-w-[1280px] mx-auto w-full px-4 md:px-6 lg:px-page-margin py-section">
+              <div className="flex items-end justify-between gap-4 mb-8">
+                <div>
+                  <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg">Shop by Category</h2>
+                  <p className="font-body text-body-md text-light-on-surface-variant mt-1">Curated silhouettes across men's, women's, and unisex edits.</p>
+                </div>
+                <Link to="/men" className="font-label text-label-lg uppercase tracking-wider hover:text-light-secondary">View All</Link>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                {categories.map((cat) => (
+                  <Link key={cat.title} to={cat.to} className="group flex flex-col gap-3">
+                    <div className="aspect-[3/4] overflow-hidden rounded-DEFAULT bg-light-surface-container border border-light-outline-variant">
+                      <img src={cat.img} alt={cat.title} className="w-full h-full object-cover transition-transform duration-image-zoom group-hover:scale-[1.03]" />
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="font-title text-title-lg">{cat.title}</span>
+                      <span className="material-symbols-outlined text-[20px] text-light-on-surface-variant group-hover:text-light-on-surface">arrow_forward</span>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </section>
+
+            <section className="bg-light-surface-container-low border-y border-light-outline-variant py-section">
+              <div className="max-w-[1280px] mx-auto px-4 md:px-6 lg:px-page-margin">
+                <div className="flex items-end justify-between gap-4 mb-8">
+                  <div>
+                    <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg">Trending Now</h2>
+                    <p className="font-body text-body-md text-light-on-surface-variant mt-1">Most-saved styles across campuses and studios this week.</p>
+                  </div>
+                  <Link to="/men" className="font-label text-label-lg uppercase tracking-wider hover:text-light-secondary">Explore All</Link>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+                  {trending.map((p) => <ProductCard key={p.id} product={p} />)}
+                </div>
+              </div>
+            </section>
+
+            <section className="max-w-[1280px] mx-auto w-full px-4 md:px-6 lg:px-page-margin py-section">
+              <div className="mb-8">
+                <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg">New Arrivals &amp; Best Sellers</h2>
+                <p className="font-body text-body-md text-light-on-surface-variant mt-1">Freshly tailored pieces and all-time customer favorites.</p>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+                {arrivals.map((p) => <ProductCard key={p.id} product={p} compact />)}
+              </div>
+            </section>
+
+            <section id="seasonal-sale" className="max-w-[1280px] mx-auto w-full px-4 md:px-6 lg:px-page-margin pb-section">
+              <div className="bg-light-primary text-light-on-primary rounded-DEFAULT overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center">
+                <div className="lg:col-span-6 p-8 lg:p-12 flex flex-col items-start gap-5">
+                  <span className="px-3 py-1 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm uppercase tracking-wider">Limited Time Offer</span>
+                  <h2 className="font-display text-headline-lg-mobile lg:text-headline-lg text-light-on-primary">End of Season Archive — Up to 40% Off</h2>
+                  <p className="font-body text-body-lg text-light-surface-container max-w-md">Refresh your rotation with heavyweight hoodies, linen shirts, and pleated dresses. Extra 10% off on orders above ₹1,999 with code <span className="font-mono text-burnt-orange">THREAD10</span>.</p>
+                  <Link to="/unisex" className="inline-flex items-center justify-center px-7 py-3.5 rounded-sm bg-light-surface text-light-on-surface font-label text-label-lg uppercase tracking-wider hover:bg-light-surface-container">Shop the Archive</Link>
+                </div>
+                <div className="lg:col-span-6 h-full min-h-[280px]">
+                  <img src={IMAGES.seasonalBanner} alt="THREADLY Seasonal Archive" className="w-full h-full object-cover" />
+                </div>
+              </div>
+            </section>
+
+            <section className="bg-light-surface-container-low border-t border-light-outline-variant py-section">
+              <div className="max-w-[1280px] mx-auto px-4 md:px-6 lg:px-page-margin">
+                <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg mb-8">Worn &amp; Loved</h2>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  {testimonials.map((t) => (
+                    <article key={t.name} className="bg-light-surface-container-lowest border border-light-outline-variant rounded-DEFAULT p-6 flex flex-col justify-between gap-4">
+                      <div className="flex items-center gap-1 text-burnt-orange">
+                        {[0,1,2,3,4].map((i) => <span key={i} className="material-symbols-outlined text-[16px]" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>)}
+                      </div>
+                      <p className="font-body text-body-md">"{t.quote}"</p>
+                      <div>
+                        <p className="font-title text-title-md">{t.name}</p>
+                        <p className="font-label text-label-sm text-light-on-surface-variant">{t.meta}</p>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            </section>
+
+            <section className="max-w-[1280px] mx-auto w-full px-4 md:px-6 lg:px-page-margin py-section">
+              <div className="bg-light-surface-container border border-light-outline-variant rounded-DEFAULT p-8 md:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+                <div className="max-w-lg">
+                  <h2 className="font-headline text-headline-md">Join the THREADLY Journal</h2>
+                  <p className="font-body text-body-md text-light-on-surface-variant mt-1">Get early access to seasonal drops, restock alerts, and 15% off your first order.</p>
+                </div>
+                <form onSubmit={(e) => { e.preventDefault(); if (email.trim()) { setSubscribed(true); setEmail(''); } }} className="w-full lg:w-auto flex flex-col sm:flex-row gap-3">
+                  <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Enter your email address" className="w-full sm:w-72 px-4 py-3 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary" />
+                  <button type="submit" className="px-6 py-3 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg uppercase tracking-wider hover:bg-light-primary-container">Subscribe</button>
+                </form>
+              </div>
+              {subscribed && <p className="mt-3 font-label text-label-sm text-success">Welcome to THREADLY! Check your inbox for your 15% welcome code (WELCOME15).</p>}
+            </section>
+          </Layout>
+        );
+      }
+
+      function CollectionPage({ mode }) {
+        const { route } = useRouter();
+        const meta = {
+          men: { eyebrow: "Men's Edit · 2026", title: "Men's Apparel & Streetwear", desc: "Relaxed-fit heavyweight tees, brushed fleece hoodies, linen shirts, and selvedge denim built for everyday rotation.", banner: IMAGES.mensBanner, cats: MENS_CATEGORIES },
+          women: { eyebrow: "Women's Edit · 2026", title: "Women's Contemporary Edit", desc: "Fluid midi dresses, artisanal cotton kurtis, ribbed knit tops, and tailored blazers designed for effortless transitions.", banner: IMAGES.womensBanner, cats: WOMENS_CATEGORIES },
+          unisex: { eyebrow: "Unisex Capsule · 2026", title: "Unisex Heavyweight Drops", desc: "Gender-neutral boxy silhouettes, 380 GSM brushed fleece, selvedge denim, and utilitarian outerwear.", banner: IMAGES.seasonalBanner, cats: UNISEX_CATEGORIES },
+        }[mode];
+
+        const [activeCat, setActiveCat] = useState('All');
+        const [searchQuery, setSearchQuery] = useState('');
+        const [sortBy, setSortBy] = useState('featured');
+        const [quickView, setQuickView] = useState(null);
+
+        useEffect(() => {
+          const cat = route.params.get('cat');
+          setActiveCat(cat && meta.cats.includes(cat) ? cat : 'All');
+          setSearchQuery(route.params.get('q') || '');
+        }, [mode, route.path, route.params.toString()]);
+
+        const base = useMemo(() => {
+          if (mode === 'women') return PRODUCTS.filter((p) => p.gender === 'women');
+          if (mode === 'unisex') return PRODUCTS.filter((p) => p.isUnisex);
+          return PRODUCTS.filter((p) => p.gender === 'men');
+        }, [mode]);
+
+        const list = useMemo(() => {
+          const q = searchQuery.trim().toLowerCase();
+          let items = base.filter((p) => (activeCat === 'All' || p.category === activeCat) && (!q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q)));
+          if (sortBy === 'price-asc') items = [...items].sort((a, b) => a.price - b.price);
+          if (sortBy === 'price-desc') items = [...items].sort((a, b) => b.price - a.price);
+          if (sortBy === 'newest') items = [...items].sort((a, b) => b.id.localeCompare(a.id));
+          return items;
+        }, [base, activeCat, searchQuery, sortBy]);
+
+        return (
+          <Layout onSearchChange={setSearchQuery} searchValue={searchQuery}>
+            <section className="bg-light-surface-container-low border-b border-light-outline-variant">
+              <div className="max-w-[1280px] mx-auto px-4 md:px-6 lg:px-page-margin py-8 lg:py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div className="lg:col-span-5 flex flex-col gap-3">
+                  <span className="font-label text-label-sm uppercase tracking-wider text-light-secondary">{meta.eyebrow}</span>
+                  <h1 className="font-headline text-headline-lg-mobile lg:text-headline-lg">{meta.title}</h1>
+                  <p className="font-body text-body-md text-light-on-surface-variant">{meta.desc}</p>
+                </div>
+                <div className="lg:col-span-7">
+                  <div className="aspect-[16/7] w-full overflow-hidden rounded-DEFAULT bg-light-surface-container border border-light-outline-variant">
+                    <img src={meta.banner} alt={meta.title} className="w-full h-full object-cover" />
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section className="max-w-[1280px] mx-auto w-full px-4 md:px-6 lg:px-page-margin py-10">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-light-outline-variant">
+                <div className="flex flex-wrap items-center gap-2">
+                  {meta.cats.map((cat) => (
+                    <button key={cat} type="button" onClick={() => setActiveCat(cat)} className={`px-4 py-2 rounded-full font-label text-label-sm uppercase tracking-wider ${activeCat === cat ? 'bg-light-primary text-light-on-primary' : 'bg-light-surface-container text-light-on-surface hover:bg-light-surface-container-high'}`}>
+                      {cat}
+                    </button>
+                  ))}
+                </div>
+                <div className="flex items-center gap-3 shrink-0">
+                  <span className="font-label text-label-sm text-light-on-surface-variant tabular-nums">{list.length} {list.length === 1 ? 'style' : 'styles'}</span>
+                  <select value={sortBy} onChange={(e) => setSortBy(e.target.value)} className="px-3 py-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md">
+                    <option value="featured">Sort: Popularity</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                    <option value="newest">Newest Arrivals</option>
+                  </select>
+                </div>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 pt-8 items-stretch">
+                {list.map((p) => <ProductCard key={p.id} product={p} showQuickView onQuickView={setQuickView} />)}
+              </div>
+            </section>
+            <QuickViewModal product={quickView} onClose={() => setQuickView(null)} />
+          </Layout>
+        );
+      }
+
+      function ProductDetailsPage({ slug }) {
+        const { navigate } = useRouter();
+        const { addToCart, toggleWishlist, wishlistIds } = useStore();
+        const product = getProductBySlug(slug);
+        const gallery = product.gallery?.length ? product.gallery : [product.img];
+        const [activeImg, setActiveImg] = useState(gallery[0]);
+        const [selectedColor, setSelectedColor] = useState(product.colors[0].name);
+        const [selectedSize, setSelectedSize] = useState(product.sizes[2] || product.sizes[0]);
+        const [qty, setQty] = useState(1);
+        const [pin, setPin] = useState('');
+        const [pinRes, setPinRes] = useState(null);
+        const [sizeGuide, setSizeGuide] = useState(false);
+
+        useEffect(() => {
+          setActiveImg(gallery[0]);
+          setSelectedColor(product.colors[0].name);
+          setSelectedSize(product.sizes[2] || product.sizes[0]);
+          setQty(1);
+          setPinRes(null);
+        }, [slug]);
+
+        const isSaved = wishlistIds.includes(product.id);
+        const related = PRODUCTS.filter((p) => p.id !== product.id).slice(0, 4);
+
+        return (
+          <Layout>
+            <div className="max-w-[1280px] mx-auto w-full px-4 md:px-6 lg:px-page-margin py-8">
+              <nav className="flex items-center gap-2 font-label text-label-sm text-light-on-surface-variant mb-6">
+                <Link to="/" className="hover:text-light-on-surface">Home</Link>
+                <span>/</span>
+                <Link to={product.gender === 'women' ? '/women' : '/men'} className="hover:text-light-on-surface">{product.gender === 'women' ? "Women's Collection" : 'Men & Unisex'}</Link>
+                <span>/</span>
+                <span className="text-light-on-surface truncate">{product.name}</span>
+              </nav>
+
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                <div className="lg:col-span-7 flex flex-col-reverse md:flex-row gap-4">
+                  <div className="flex md:flex-col gap-3 overflow-x-auto md:w-20 shrink-0">
+                    {gallery.map((img, i) => (
+                      <button key={i} type="button" onClick={() => setActiveImg(img)} className={`aspect-[3/4] w-16 md:w-20 rounded-sm overflow-hidden bg-light-surface-container ${activeImg === img ? 'border-2 border-light-primary' : 'border border-light-outline-variant'}`}>
+                        <img src={img} alt={`${product.name} ${i + 1}`} className="w-full h-full object-cover" />
+                      </button>
+                    ))}
+                  </div>
+                  <div className="flex-1 aspect-[3/4] rounded-DEFAULT overflow-hidden bg-light-surface-container border border-light-outline-variant">
+                    <img src={activeImg} alt={product.name} className="w-full h-full object-cover" />
+                  </div>
+                </div>
+
+                <div className="lg:col-span-5 flex flex-col gap-6">
+                  <div className="flex flex-col gap-2">
+                    <div className="flex items-center justify-between">
+                      <span className="font-label text-label-sm uppercase tracking-wider text-light-secondary">{product.eyebrow}</span>
+                      <span className="inline-flex items-center gap-1 font-label text-label-sm tabular-nums">
+                        <span className="material-symbols-outlined text-[16px] text-burnt-orange" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
+                        {product.rating} ({product.reviewCount} Reviews)
+                      </span>
+                    </div>
+                    <h1 className="font-headline text-headline-lg-mobile lg:text-headline-lg">{product.name}</h1>
+                    <div className="flex items-baseline gap-3 pt-1 tabular-nums">
+                      <span className="font-title text-headline-md">{formatINR(product.price)}</span>
+                      <span className="font-body text-body-lg text-light-on-surface-variant line-through">{formatINR(product.mrp)}</span>
+                      <span className="px-2.5 py-0.5 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm uppercase">{product.discount}</span>
+                    </div>
+                    <p className="font-label text-label-sm text-light-on-surface-variant">Inclusive of all taxes · SKU: <span className="font-mono">{product.sku}</span></p>
+                  </div>
+
+                  <p className="font-body text-body-md text-light-on-surface-variant leading-relaxed">{product.description}</p>
+
+                  <div className="flex flex-col gap-2">
+                    <span className="font-label text-label-sm uppercase">Color: <span className="text-light-on-surface-variant">{selectedColor}</span></span>
+                    <div className="flex items-center gap-3">
+                      {product.colors.map((c) => (
+                        <button key={c.name} type="button" onClick={() => setSelectedColor(c.name)} aria-label={c.name} className={`w-8 h-8 rounded-full ${c.swatchClass} ${selectedColor === c.name ? 'ring-2 ring-offset-2 ring-light-primary' : 'border border-light-outline-variant'}`} />
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="flex flex-col gap-2">
+                    <div className="flex items-center justify-between">
+                      <span className="font-label text-label-sm uppercase">Select Size</span>
+                      <button type="button" onClick={() => setSizeGuide(true)} className="font-label text-label-sm underline hover:text-light-secondary">Size Guide</button>
+                    </div>
+                    <div className="grid grid-cols-6 gap-2">
+                      {product.sizes.map((s) => (
+                        <button key={s} type="button" onClick={() => setSelectedSize(s)} className={`py-2.5 rounded-sm border font-label text-label-sm ${selectedSize === s ? 'border-light-primary bg-light-primary text-light-on-primary' : 'border-light-outline-variant hover:border-light-primary'}`}>{s}</button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="flex flex-col gap-3 pt-2">
+                    <div className="flex items-center gap-3">
+                      <div className="inline-flex items-center border border-light-outline-variant rounded-sm bg-light-surface-container-lowest">
+                        <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} className="px-3.5 py-3 hover:bg-light-surface-container">-</button>
+                        <span className="px-4 font-label text-label-lg tabular-nums">{qty}</span>
+                        <button type="button" onClick={() => setQty((q) => q + 1)} className="px-3.5 py-3 hover:bg-light-surface-container">+</button>
+                      </div>
+                      <button type="button" onClick={() => addToCart(product, { size: selectedSize, color: selectedColor, qty })} className="flex-1 py-3.5 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg uppercase tracking-wider hover:bg-light-primary-container">Add to Cart</button>
+                      <button type="button" onClick={() => toggleWishlist(product)} className={`p-3.5 rounded-sm border border-light-outline-variant hover:bg-light-surface-container ${isSaved ? 'text-burnt-orange' : ''}`}>
+                        <span className="material-symbols-outlined text-[20px]" style={{ fontVariationSettings: isSaved ? "'FILL' 1" : "'FILL' 0" }}>favorite</span>
+                      </button>
+                    </div>
+                    <button type="button" onClick={() => { addToCart(product, { size: selectedSize, color: selectedColor, qty }); navigate('/checkout'); }} className="w-full py-3.5 rounded-sm border border-light-primary bg-light-surface text-light-primary font-label text-label-lg uppercase tracking-wider hover:bg-light-surface-container">Buy Now</button>
+                  </div>
+
+                  <form onSubmit={(e) => { e.preventDefault(); const c = pin.trim(); setPinRes(/^\d{6}$/.test(c) ? { ok: true, text: `Express delivery available to ${c} by Dec 13 · Free shipping & COD eligible.` } : { ok: false, text: 'Please enter a valid 6-digit Indian PIN code.' }); }} className="p-4 rounded-DEFAULT bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2">
+                    <label className="font-label text-label-sm uppercase">Check Delivery Availability</label>
+                    <div className="flex gap-2">
+                      <input type="text" maxLength={6} value={pin} onChange={(e) => setPin(e.target.value)} placeholder="Enter 6-digit PIN (e.g. 400001)" className="flex-1 px-3 py-2 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant font-mono text-mono-md" />
+                      <button type="submit" className="px-4 py-2 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm uppercase">Check</button>
+                    </div>
+                    {pinRes && <p className={`font-body text-body-md ${pinRes.ok ? 'text-success' : 'text-light-error'}`}>{pinRes.text}</p>}
+                  </form>
+
+                  <div className="border-t border-light-outline-variant pt-4 flex flex-col gap-3">
+                    <details open>
+                      <summary className="flex items-center justify-between cursor-pointer font-label text-label-lg uppercase py-1"><span>Product Specifications</span><span className="material-symbols-outlined text-[18px]">expand_more</span></summary>
+                      <ul className="mt-2 space-y-1 font-body text-body-md text-light-on-surface-variant">{product.specs.map((s) => <li key={s}>• {s}</li>)}</ul>
+                    </details>
+                    <details className="border-t border-light-outline-variant pt-3">
+                      <summary className="flex items-center justify-between cursor-pointer font-label text-label-lg uppercase py-1"><span>Shipping &amp; Returns</span><span className="material-symbols-outlined text-[18px]">expand_more</span></summary>
+                      <p className="mt-2 font-body text-body-md text-light-on-surface-variant">Free express shipping on orders above ₹999. Hassle-free 15-day size exchange or return pickup from your doorstep.</p>
+                    </details>
+                  </div>
+                </div>
+              </div>
+
+              <section className="mt-section pt-10 border-t border-light-outline-variant">
+                <h2 className="font-headline text-headline-md mb-6">Complete the Look</h2>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                  {related.map((item) => (
+                    <Link key={item.id} to={`/product/${item.slug}`} className="group flex flex-col gap-2">
+                      <div className="aspect-[3/4] rounded-DEFAULT overflow-hidden bg-light-surface-container border border-light-outline-variant">
+                        <img src={item.img} alt={item.name} className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-image-zoom" />
+                      </div>
+                      <span className="font-title text-title-md">{item.name}</span>
+                      <span className="font-label text-label-lg tabular-nums">{formatINR(item.price)}</span>
+                    </Link>
+                  ))}
+                </div>
+              </section>
+            </div>
+
+            {sizeGuide && (
+              <div className="fixed inset-0 z-50 bg-light-on-surface/50 flex items-center justify-center p-4" onClick={(e) => { if (e.target === e.currentTarget) setSizeGuide(false); }}>
+                <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded-DEFAULT max-w-lg w-full p-6 flex flex-col gap-4">
+                  <div className="flex items-center justify-between">
+                    <h2 className="font-headline text-headline-md">Size Guide (Inches)</h2>
+                    <button type="button" onClick={() => setSizeGuide(false)}><span className="material-symbols-outlined text-[20px]">close</span></button>
+                  </div>
+                  <table className="w-full text-left border-collapse font-body text-body-md tabular-nums">
+                    <thead><tr className="border-b border-light-outline-variant font-label text-label-sm uppercase text-light-on-surface-variant"><th className="py-2">Size</th><th className="py-2">Chest</th><th className="py-2">Length</th><th className="py-2">Shoulder</th></tr></thead>
+                    <tbody className="divide-y divide-light-outline-variant">
+                      <tr><td className="py-2 font-semibold">S</td><td>42"</td><td>26.5"</td><td>20.5"</td></tr>
+                      <tr><td className="py-2 font-semibold">M</td><td>44"</td><td>27.5"</td><td>21.5"</td></tr>
+                      <tr><td className="py-2 font-semibold">L</td><td>46"</td><td>28.5"</td><td>22.5"</td></tr>
+                      <tr><td className="py-2 font-semibold">XL</td><td>48"</td><td>29.5"</td><td>23.5"</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
+          </Layout>
+        );
+      }
+
+      function CartPage() {
+        const { cartItems, cartCount, subtotal, discountAmount, shippingCost, totalPayable, couponCode, updateCartQty, removeFromCart, applyCouponCode } = useStore();
+        const [promo, setPromo] = useState(couponCode);
+        const [msg, setMsg] = useState(null);
+
+        return (
+          <Layout>
+            <div className="max-w-[1280px] mx-auto w-full px-4 md:px-6 lg:px-page-margin py-10">
+              <div className="flex items-baseline justify-between border-b border-light-outline-variant pb-4 mb-8">
+                <h1 className="font-headline text-headline-lg-mobile lg:text-headline-lg">Your Shopping Bag</h1>
+                <span className="font-label text-label-lg text-light-on-surface-variant tabular-nums">{cartCount} {cartCount === 1 ? 'Item' : 'Items'}</span>
+              </div>
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <div className="lg:col-span-8 flex flex-col gap-4">
+                  {cartItems.length === 0 ? (
+                    <div className="p-12 text-center bg-light-surface-container-low border border-light-outline-variant rounded-DEFAULT flex flex-col items-center gap-4">
+                      <span className="material-symbols-outlined text-[40px] text-light-on-surface-variant">shopping_bag</span>
+                      <h2 className="font-headline text-headline-md">Your bag is empty</h2>
+                      <p className="font-body text-body-md text-light-on-surface-variant">Explore our latest drops and add your favorite pieces.</p>
+                      <Link to="/men" className="px-6 py-3 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg uppercase">Explore Collection</Link>
+                    </div>
+                  ) : (
+                    cartItems.map((item) => (
+                      <article key={item.key} className="bg-light-surface-container-lowest border border-light-outline-variant rounded-DEFAULT p-4 sm:p-5 flex flex-col sm:flex-row gap-5 items-start sm:items-center">
+                        <Link to={`/product/${item.slug}`} className="w-24 aspect-[3/4] rounded-sm overflow-hidden bg-light-surface-container shrink-0">
+                          <img src={item.img} alt={item.name} className="w-full h-full object-cover" />
+                        </Link>
+                        <div className="flex-1 flex flex-col gap-1">
+                          <Link to={`/product/${item.slug}`} className="font-title text-title-lg hover:underline">{item.name}</Link>
+                          <p className="font-body text-body-md text-light-on-surface-variant">Size: <span className="font-semibold text-light-on-surface">{item.size}</span> · Color: {item.color}</p>
+                          <span className="font-label text-label-lg tabular-nums mt-1">{formatINR(item.price)}</span>
+                        </div>
+                        <div className="flex items-center gap-4 self-end sm:self-center">
+                          <div className="inline-flex items-center border border-light-outline-variant rounded-sm">
+                            <button type="button" onClick={() => updateCartQty(item.key, -1)} className="px-3 py-1.5 hover:bg-light-surface-container">-</button>
+                            <span className="px-3 font-label text-label-md tabular-nums">{item.qty}</span>
+                            <button type="button" onClick={() => updateCartQty(item.key, 1)} className="px-3 py-1.5 hover:bg-light-surface-container">+</button>
+                          </div>
+                          <button type="button" onClick={() => removeFromCart(item.key)} className="p-2 text-light-on-surface-variant hover:text-light-error">
+                            <span className="material-symbols-outlined text-[20px]">delete</span>
+                          </button>
+                        </div>
+                      </article>
+                    ))
+                  )}
+                </div>
+
+                <aside className="lg:col-span-4 bg-light-surface-container-lowest border border-light-outline-variant rounded-DEFAULT p-6 flex flex-col gap-5">
+                  <h2 className="font-headline text-headline-md">Order Summary</h2>
+                  <form onSubmit={(e) => { e.preventDefault(); setMsg(applyCouponCode(promo)); }} className="flex flex-col gap-2">
+                    <label className="font-label text-label-sm uppercase">Promo Code</label>
+                    <div className="flex gap-2">
+                      <input type="text" value={promo} onChange={(e) => setPromo(e.target.value)} placeholder="Try THREAD10" className="flex-1 px-3 py-2 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md uppercase" />
+                      <button type="submit" className="px-4 py-2 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm uppercase">Apply</button>
+                    </div>
+                    {msg && <p className={`font-label text-label-sm ${msg.ok ? 'text-success' : 'text-light-error'}`}>{msg.message}</p>}
+                  </form>
+                  <div className="border-t border-light-outline-variant pt-4 flex flex-col gap-3 font-body text-body-md tabular-nums">
+                    <div className="flex justify-between"><span className="text-light-on-surface-variant">Subtotal</span><span className="font-medium">{formatINR(subtotal)}</span></div>
+                    <div className="flex justify-between"><span className="text-light-on-surface-variant">Coupon Discount</span><span className="text-success font-medium">-{formatINR(discountAmount)}</span></div>
+                    <div className="flex justify-between"><span className="text-light-on-surface-variant">Delivery Charges</span><span className="text-success font-medium">{shippingCost === 0 ? 'FREE' : formatINR(shippingCost)}</span></div>
+                    <div className="border-t border-light-outline-variant pt-3 flex justify-between items-baseline"><span className="font-title text-title-lg">Total</span><span className="font-title text-headline-md">{formatINR(totalPayable)}</span></div>
+                  </div>
+                  <div className="flex flex-col gap-3 pt-2">
+                    {cartItems.length > 0 && <Link to="/checkout" className="w-full py-3.5 text-center rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg uppercase tracking-wider hover:bg-light-primary-container">Proceed to Checkout</Link>}
+                    <Link to="/" className="w-full py-3 text-center rounded-sm border border-light-outline-variant font-label text-label-sm uppercase tracking-wider hover:bg-light-surface-container">Continue Shopping</Link>
+                  </div>
+                </aside>
+              </div>
+            </div>
+          </Layout>
+        );
+      }
+
+      function CheckoutPage() {
+        const { cartItems, subtotal, discountAmount, shippingCost, totalPayable, clearCart } = useStore();
+        const [mode, setMode] = useState('upi');
+        const [done, setDone] = useState(false);
+
+        return (
+          <div className="bg-light-surface text-light-on-surface font-body antialiased min-h-screen flex flex-col">
+            <header className="bg-light-surface border-b border-light-outline-variant">
+              <div className="max-w-[1280px] mx-auto px-4 md:px-6 lg:px-page-margin h-16 flex items-center justify-between">
+                <Link to="/cart" className="inline-flex items-center gap-2 font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant hover:text-light-on-surface">
+                  <span className="material-symbols-outlined text-[18px]">arrow_back</span>Back to Bag
+                </Link>
+                <Link to="/" className="font-headline text-headline-md font-bold">THREADLY</Link>
+                <div className="inline-flex items-center gap-1.5 font-label text-label-sm text-success">
+                  <span className="material-symbols-outlined text-[16px]">lock</span>Secure Checkout
+                </div>
+              </div>
+            </header>
+            <main className="flex-1 max-w-[1280px] mx-auto w-full px-4 md:px-6 lg:px-page-margin py-10">
+              <h1 className="font-headline text-headline-lg-mobile lg:text-headline-lg mb-8">Checkout</h1>
+              {done ? (
+                <div className="mt-4 p-8 bg-success-container border border-success rounded-DEFAULT text-center flex flex-col items-center gap-3">
+                  <span className="material-symbols-outlined text-[40px] text-success">check_circle</span>
+                  <h2 className="font-headline text-headline-md text-on-success-container">Order Confirmed — #THD-2026-8492</h2>
+                  <p className="font-body text-body-md text-on-success-container max-w-md">Thank you for shopping with THREADLY! Your order will be dispatched within 24 hours.</p>
+                  <Link to="/" className="mt-2 px-6 py-3 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg uppercase">Back to Store</Link>
+                </div>
+              ) : (
+                <form onSubmit={(e) => { e.preventDefault(); setDone(true); clearCart(); }} className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                  <div className="lg:col-span-7 flex flex-col gap-8">
+                    <section className="bg-light-surface-container-lowest border border-light-outline-variant rounded-DEFAULT p-6 flex flex-col gap-5">
+                      <h2 className="font-headline text-headline-md">1. Delivery Details</h2>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <label className="flex flex-col gap-1.5 sm:col-span-2"><span className="font-label text-label-sm">Full Name</span><input type="text" required placeholder="Aarav Sharma" className="px-3.5 py-2.5 rounded-DEFAULT border border-light-outline-variant" /></label>
+                        <label className="flex flex-col gap-1.5"><span className="font-label text-label-sm">Email Address</span><input type="email" required placeholder="aarav@example.in" className="px-3.5 py-2.5 rounded-DEFAULT border border-light-outline-variant" /></label>
+                        <label className="flex flex-col gap-1.5"><span className="font-label text-label-sm">Mobile Number</span><input type="tel" required placeholder="+91 98765 43210" className="px-3.5 py-2.5 rounded-DEFAULT border border-light-outline-variant" /></label>
+                        <label className="flex flex-col gap-1.5 sm:col-span-2"><span className="font-label text-label-sm">Delivery Address</span><input type="text" required placeholder="Flat 402, Sea Breeze Apartments, Bandra West" className="px-3.5 py-2.5 rounded-DEFAULT border border-light-outline-variant" /></label>
+                        <label className="flex flex-col gap-1.5"><span className="font-label text-label-sm">City</span><input type="text" required placeholder="Mumbai" className="px-3.5 py-2.5 rounded-DEFAULT border border-light-outline-variant" /></label>
+                        <div className="grid grid-cols-2 gap-3">
+                          <label className="flex flex-col gap-1.5"><span className="font-label text-label-sm">State</span><input type="text" required placeholder="Maharashtra" className="px-3.5 py-2.5 rounded-DEFAULT border border-light-outline-variant" /></label>
+                          <label className="flex flex-col gap-1.5"><span className="font-label text-label-sm">PIN Code</span><input type="text" required maxLength={6} placeholder="400050" className="px-3.5 py-2.5 rounded-DEFAULT border border-light-outline-variant font-mono" /></label>
+                        </div>
+                      </div>
+                    </section>
+                    <section className="bg-light-surface-container-lowest border border-light-outline-variant rounded-DEFAULT p-6 flex flex-col gap-5">
+                      <h2 className="font-headline text-headline-md">2. Payment Method</h2>
+                      <div className="flex flex-col gap-3">
+                        <label className={`flex items-center gap-3 p-4 rounded-DEFAULT border cursor-pointer ${mode === 'upi' ? 'border-light-primary bg-light-surface-container-low' : 'border-light-outline-variant'}`}>
+                          <input type="radio" name="payment" checked={mode === 'upi'} onChange={() => setMode('upi')} />
+                          <div className="flex-1"><span className="font-title text-title-md block">UPI (GPay, PhonePe, Paytm)</span><span className="font-body text-body-md text-light-on-surface-variant">Instant verification via UPI ID</span></div>
+                          <span className="font-mono text-label-sm px-2 py-0.5 rounded-sm bg-light-surface-container">UPI</span>
+                        </label>
+                        {mode === 'upi' && <div className="pl-8 pr-2 pb-2"><input type="text" placeholder="Enter UPI ID (e.g. aarav@okaxis)" className="w-full px-3.5 py-2.5 rounded-DEFAULT border border-light-outline-variant font-mono" /></div>}
+                        <label className={`flex items-center gap-3 p-4 rounded-DEFAULT border cursor-pointer ${mode === 'card' ? 'border-light-primary bg-light-surface-container-low' : 'border-light-outline-variant'}`}>
+                          <input type="radio" name="payment" checked={mode === 'card'} onChange={() => setMode('card')} />
+                          <div className="flex-1"><span className="font-title text-title-md block">Credit / Debit Card</span><span className="font-body text-body-md text-light-on-surface-variant">Visa, Mastercard, RuPay</span></div>
+                        </label>
+                        {mode === 'card' && (
+                          <div className="pl-8 pr-2 pb-2 grid grid-cols-2 gap-3">
+                            <input type="text" placeholder="Card Number" className="col-span-2 px-3.5 py-2.5 rounded-DEFAULT border border-light-outline-variant font-mono" />
+                            <input type="text" placeholder="MM / YY" className="px-3.5 py-2.5 rounded-DEFAULT border border-light-outline-variant font-mono" />
+                            <input type="text" placeholder="CVV" maxLength={3} className="px-3.5 py-2.5 rounded-DEFAULT border border-light-outline-variant font-mono" />
+                          </div>
+                        )}
+                        <label className={`flex items-center gap-3 p-4 rounded-DEFAULT border cursor-pointer ${mode === 'cod' ? 'border-light-primary bg-light-surface-container-low' : 'border-light-outline-variant'}`}>
+                          <input type="radio" name="payment" checked={mode === 'cod'} onChange={() => setMode('cod')} />
+                          <div className="flex-1"><span className="font-title text-title-md block">Cash on Delivery (COD)</span><span className="font-body text-body-md text-light-on-surface-variant">Pay via cash or UPI at your doorstep</span></div>
+                        </label>
+                      </div>
+                    </section>
+                  </div>
+                  <aside className="lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-DEFAULT p-6 flex flex-col gap-5">
+                    <h2 className="font-headline text-headline-md">Order Summary</h2>
+                    <div className="flex flex-col gap-4 border-b border-light-outline-variant pb-4">
+                      {cartItems.map((item) => (
+                        <div key={item.key} className="flex items-center gap-3">
+                          <img src={item.img} alt={item.name} className="w-14 aspect-[3/4] rounded-sm object-cover bg-light-surface-container" />
+                          <div className="flex-1">
+                            <p className="font-title text-title-md">{item.name}</p>
+                            <p className="font-label text-label-sm text-light-on-surface-variant">Size {item.size} · Qty {item.qty}</p>
+                          </div>
+                          <span className="font-label text-label-lg tabular-nums">{formatINR(item.price * item.qty)}</span>
+                        </div>
+                      ))}
+                    </div>
+                    <div className="flex flex-col gap-2 font-body text-body-md tabular-nums">
+                      <div className="flex justify-between"><span className="text-light-on-surface-variant">Subtotal</span><span>{formatINR(subtotal)}</span></div>
+                      {discountAmount > 0 && <div className="flex justify-between"><span className="text-light-on-surface-variant">Discount</span><span className="text-success">-{formatINR(discountAmount)}</span></div>}
+                      <div className="flex justify-between"><span className="text-light-on-surface-variant">Delivery</span><span className="text-success">{shippingCost === 0 ? 'FREE' : formatINR(shippingCost)}</span></div>
+                      <div className="flex justify-between pt-3 border-t border-light-outline-variant items-baseline"><span className="font-title text-title-lg">Total Payable</span><span className="font-title text-headline-md">{formatINR(totalPayable)}</span></div>
+                    </div>
+                    <button type="submit" className="w-full py-3.5 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg uppercase tracking-wider hover:bg-light-primary-container">Place Order · {formatINR(totalPayable)}</button>
+                  </aside>
+                </form>
+              )}
+            </main>
+          </div>
+        );
+      }
+
+      function WishlistPage() {
+        const { wishlistProducts, removeFromWishlist, moveWishlistToCart, clearWishlist } = useStore();
+        return (
+          <Layout>
+            <div className="max-w-[1280px] mx-auto w-full px-4 md:px-6 lg:px-page-margin py-10">
+              <div className="flex items-center justify-between border-b border-light-outline-variant pb-4 mb-8">
+                <div>
+                  <h1 className="font-headline text-headline-lg-mobile lg:text-headline-lg">Saved Wishlist</h1>
+                  <p className="font-body text-body-md text-light-on-surface-variant mt-1">{wishlistProducts.length} {wishlistProducts.length === 1 ? 'saved style' : 'saved styles'}</p>
+                </div>
+                {wishlistProducts.length > 0 && <button type="button" onClick={clearWishlist} className="font-label text-label-sm uppercase tracking-wider text-light-on-surface-variant hover:text-light-error">Clear All</button>}
+              </div>
+              {wishlistProducts.length === 0 ? (
+                <div className="p-14 text-center bg-light-surface-container-low border border-light-outline-variant rounded-DEFAULT flex flex-col items-center gap-4">
+                  <span className="material-symbols-outlined text-[42px] text-light-on-surface-variant">favorite_border</span>
+                  <h2 className="font-headline text-headline-md">Your Wishlist is Empty</h2>
+                  <p className="font-body text-body-md text-light-on-surface-variant max-w-md">Tap the heart icon on any piece you love to save it here for later.</p>
+                  <Link to="/" className="px-6 py-3 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg uppercase">Discover Styles</Link>
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+                  {wishlistProducts.map((item) => (
+                    <article key={item.id} className="bg-light-surface-container-lowest border border-light-outline-variant rounded-DEFAULT overflow-hidden flex flex-col h-full">
+                      <div className="relative aspect-[3/4] bg-light-surface-container">
+                        <Link to={`/product/${item.slug}`} className="block w-full h-full"><img src={item.img} alt={item.name} className="w-full h-full object-cover" /></Link>
+                        <button type="button" onClick={() => removeFromWishlist(item.id)} className="absolute top-3 right-3 w-9 h-9 rounded-full bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center hover:text-light-error">
+                          <span className="material-symbols-outlined text-[18px]">close</span>
+                        </button>
+                      </div>
+                      <div className="p-4 flex flex-col flex-1 justify-between gap-3">
+                        <div>
+                          <span className="font-label text-label-sm text-light-on-surface-variant uppercase">{item.subtitle}</span>
+                          <Link to={`/product/${item.slug}`} className="block font-title text-title-md mt-0.5 hover:underline">{item.name}</Link>
+                        </div>
+                        <div className="flex flex-col gap-3">
+                          <div className="flex items-center gap-2 tabular-nums">
+                            <span className="font-label text-label-lg">{formatINR(item.price)}</span>
+                            <span className="font-body text-body-md text-light-on-surface-variant line-through">{formatINR(item.mrp)}</span>
+                          </div>
+                          <button type="button" onClick={() => moveWishlistToCart(item)} className="w-full py-2.5 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm uppercase tracking-wider hover:bg-light-primary-container">Move to Cart</button>
+                        </div>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              )}
+            </div>
+          </Layout>
+        );
+      }
+
+      function AuthPage() {
+        const { setUser, showToast } = useStore();
+        const { navigate } = useRouter();
+        const [mode, setMode] = useState('login');
+        const [showPass, setShowPass] = useState(false);
+        const [email, setEmail] = useState('');
+        const [name, setName] = useState('');
+
+        return (
+          <div className="bg-light-surface text-light-on-surface font-body antialiased min-h-screen grid grid-cols-1 lg:grid-cols-12">
+            <div className="hidden lg:block lg:col-span-6 relative bg-light-surface-container">
+              <img src={IMAGES.authEditorial} alt="THREADLY Editorial Portrait" className="w-full h-full object-cover min-h-screen" />
+              <div className="absolute inset-0 bg-gradient-to-t from-charcoal-black/80 via-charcoal-black/20 to-transparent flex flex-col justify-end p-12 text-warm-white">
+                <Link to="/" className="font-headline text-headline-lg font-bold tracking-tight">THREADLY</Link>
+                <p className="font-body text-body-lg text-light-gray mt-2 max-w-md">Wear Your Story. Unlock early access to seasonal drops, saved wishlists, and express checkout.</p>
+              </div>
+            </div>
+            <main className="lg:col-span-6 flex flex-col justify-center items-center p-6 sm:p-12">
+              <div className="w-full max-w-md flex flex-col gap-6">
+                <div className="flex items-center justify-between lg:hidden mb-2">
+                  <Link to="/" className="font-headline text-headline-md font-bold">THREADLY</Link>
+                  <Link to="/" className="font-label text-label-sm uppercase text-light-on-surface-variant">Back to Store</Link>
+                </div>
+                <div className="grid grid-cols-2 border-b border-light-outline-variant">
+                  <button type="button" onClick={() => setMode('login')} className={`py-3 font-label text-label-lg uppercase tracking-wider ${mode === 'login' ? 'border-b-2 border-light-primary text-light-on-surface' : 'text-light-on-surface-variant'}`}>Sign In</button>
+                  <button type="button" onClick={() => setMode('register')} className={`py-3 font-label text-label-lg uppercase tracking-wider ${mode === 'register' ? 'border-b-2 border-light-primary text-light-on-surface' : 'text-light-on-surface-variant'}`}>Create Account</button>
+                </div>
+                {mode === 'login' ? (
+                  <form onSubmit={(e) => { e.preventDefault(); const n = email.split('@')[0] || 'Member'; setUser({ name: n, email }); showToast(`Welcome back, ${n}`); navigate('/'); }} className="flex flex-col gap-4">
+                    <div><h1 className="font-headline text-headline-md">Welcome Back</h1><p className="font-body text-body-md text-light-on-surface-variant mt-1">Sign in to manage orders and your saved bag.</p></div>
+                    <label className="flex flex-col gap-1.5"><span className="font-label text-label-sm">Email Address</span><input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@threadly.in" className="px-3.5 py-2.5 rounded-DEFAULT border border-light-outline-variant" /></label>
+                    <label className="flex flex-col gap-1.5">
+                      <span className="font-label text-label-sm">Password</span>
+                      <div className="relative flex items-center">
+                        <input type={showPass ? 'text' : 'password'} required placeholder="••••••••" className="w-full px-3.5 py-2.5 rounded-DEFAULT border border-light-outline-variant" />
+                        <button type="button" onClick={() => setShowPass((p) => !p)} className="absolute right-3 text-light-on-surface-variant"><span className="material-symbols-outlined text-[18px]">{showPass ? 'visibility_off' : 'visibility'}</span></button>
+                      </div>
+                    </label>
+                    <button type="submit" className="w-full py-3.5 mt-2 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg uppercase tracking-wider">Sign In</button>
+                  </form>
+                ) : (
+                  <form onSubmit={(e) => { e.preventDefault(); setUser({ name: name.trim() || 'Member', email }); showToast(`Account created for ${name.trim() || 'you'}`); navigate('/'); }} className="flex flex-col gap-4">
+                    <div><h1 className="font-headline text-headline-md">Join THREADLY</h1><p className="font-body text-body-md text-light-on-surface-variant mt-1">Create an account for 15% off your first drop.</p></div>
+                    <label className="flex flex-col gap-1.5"><span className="font-label text-label-sm">Full Name</span><input type="text" required value={name} onChange={(e) => setName(e.target.value)} placeholder="Ananya Nair" className="px-3.5 py-2.5 rounded-DEFAULT border border-light-outline-variant" /></label>
+                    <label className="flex flex-col gap-1.5"><span className="font-label text-label-sm">Email Address</span><input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="ananya@example.in" className="px-3.5 py-2.5 rounded-DEFAULT border border-light-outline-variant" /></label>
+                    <label className="flex flex-col gap-1.5"><span className="font-label text-label-sm">Password</span><input type="password" required placeholder="Create a strong password" className="px-3.5 py-2.5 rounded-DEFAULT border border-light-outline-variant" /></label>
+                    <button type="submit" className="w-full py-3.5 mt-2 rounded-sm bg-light-primary text-light-on-primary font-label text-label-lg uppercase tracking-wider">Create Account</button>
+                  </form>
+                )}
+              </div>
+            </main>
+          </div>
+        );
+      }
+
+      function App() {
+        const { route } = useRouter();
+        const path = route.path;
+
+        if (path === '/men') return <CollectionPage mode="men" />;
+        if (path === '/women') return <CollectionPage mode="women" />;
+        if (path === '/unisex') return <CollectionPage mode="unisex" />;
+        if (path.startsWith('/product/')) return <ProductDetailsPage slug={path.replace('/product/', '')} />;
+        if (path === '/cart') return <CartPage />;
+        if (path === '/checkout') return <CheckoutPage />;
+        if (path === '/wishlist') return <WishlistPage />;
+        if (path === '/auth') return <AuthPage />;
+        return <HomePage />;
+      }
+
+      const root = ReactDOM.createRoot(document.getElementById('root'));
+      root.render(
+        <StoreProvider>
+          <RouterProvider>
+            <App />
+          </RouterProvider>
+        </StoreProvider>
+      );
+    </script>
+  </body>
+</html>
